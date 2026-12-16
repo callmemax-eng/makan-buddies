@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Nasi Lemak-chan, a cheerful rice mound wearing a banana-leaf hood</title>
+  <style>
+    .ink { stroke: #3b2a1e; stroke-linejoin: round; stroke-linecap: round; }
+    #body { transform-origin: 100px 184px; animation: bounce 1.6s cubic-bezier(.45,0,.55,1) infinite; }
+    #shadow { transform-origin: 100px 186px; animation: shadow 1.6s cubic-bezier(.45,0,.55,1) infinite; }
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 3.2s infinite; }
+    #sambal { transform-box: fill-box; transform-origin: center bottom; animation: wobble 1.6s ease-in-out infinite; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1.06, .92); }
+      15% { transform: translateY(0) scale(.96, 1.05); }
+      50% { transform: translateY(-18px) scale(.98, 1.02); }
+      85% { transform: translateY(0) scale(1.02, .98); }
+    }
+    @keyframes shadow { 0%, 100% { transform: scale(1.05); opacity: .22; } 50% { transform: scale(.75); opacity: .12; } }
+    @keyframes blink { 0%, 44%, 50%, 100% { transform: scaleY(1); } 47% { transform: scaleY(.1); } }
+    @keyframes wobble { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <ellipse id="shadow" cx="100" cy="188" rx="56" ry="7" fill="#3b2a1e" opacity=".2"/>
+  <g id="body">
+    <!-- rice body -->
+    <path class="ink" d="M40 168 C40 112 66 80 100 80 C134 80 160 112 160 168 Q160 182 146 182 L54 182 Q40 182 40 168 Z" fill="#fffcf5" stroke-width="5"/>
+    <!-- banana-leaf hood -->
+    <path class="ink" d="M30 132 C26 72 60 38 100 36 C140 38 174 72 170 132 C162 106 140 90 100 90 C60 90 38 106 30 132 Z" fill="#4caf50" stroke-width="5"/>
+    <path d="M100 40 L100 88 M100 56 L76 70 M100 56 L124 70 M100 72 L68 88 M100 72 L132 88" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path class="ink" d="M100 37 Q102 24 112 18" fill="none" stroke-width="5"/>
+    <!-- eyes -->
+    <g class="eye"><ellipse cx="80" cy="126" rx="9" ry="11" fill="#3b2a1e"/><circle cx="83.5" cy="121" r="3.6" fill="#fffcf5"/></g>
+    <g class="eye"><ellipse cx="120" cy="126" rx="9" ry="11" fill="#3b2a1e"/><circle cx="123.5" cy="121" r="3.6" fill="#fffcf5"/></g>
+    <!-- cheeks and mouth -->
+    <ellipse cx="65" cy="142" rx="9" ry="5" fill="#ff9eb0"/>
+    <ellipse cx="135" cy="142" rx="9" ry="5" fill="#ff9eb0"/>
+    <path class="ink" d="M92 140 Q100 150 108 140 Z" fill="#e63946" stroke-width="3"/>
+    <!-- egg slice -->
+    <ellipse class="ink" cx="58" cy="172" rx="19" ry="12" fill="#fffcf5" stroke-width="4"/>
+    <circle cx="55" cy="172" r="6.5" fill="#ffc233"/>
+    <!-- sambal dollop -->
+    <g id="sambal">
+      <path class="ink" d="M131 178 C128 166 136 156 146 158 C150 150 162 154 160 164 C168 168 164 180 156 180 Z" fill="#e63946" stroke-width="4"/>
+      <circle cx="144" cy="164" r="2.6" fill="#fffcf5" opacity=".8"/>
+    </g>
+  </g>
+</svg>

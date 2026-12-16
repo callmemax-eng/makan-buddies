@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makan Buddies | Style guide</title>
+  <meta name="description" content="The Makan Buddies style guide: colours, type, buttons, cards and textures for the food trip site.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Layout for this preview page only */
+    .sg { padding-block: var(--space-2xl); display: grid; gap: var(--space-2xl); }
+    .sg-head p { margin-top: var(--space-sm); color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); }
+    .sg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-xl) var(--gap-columns); align-items: start; }
+    .sg h2 { margin-bottom: var(--space-lg); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-md); }
+    .swatch { border: var(--die-cut-thin); border-radius: var(--radius-inner); overflow: clip; background: var(--white); box-shadow: var(--shadow-card); }
+    .swatch span { display: block; height: 72px; }
+    .swatch p { padding: var(--space-xs) var(--space-sm); font-size: var(--text-sm); }
+    .swatch b { font-family: var(--font-display); font-size: var(--text-md); display: block; }
+    .type-row { border-bottom: 2px dashed var(--teh); padding-block: var(--space-md); }
+    .type-row small { display: block; color: var(--ink-soft); font-size: var(--text-xs); margin-bottom: var(--space-2xs); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
+        .textures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+    .textures div { height: 110px; }
+  </style>
+</head>
+<body>
+  <main class="container sg">
+
+    <header class="sg-head">
+      <h1>Makan Buddies</h1>
+      <p>Let’s eat, let’s explore!</p>
+    </header>
+
+    <section>
+      <h2>Palette</h2>
+      <div class="swatches">
+        <div class="swatch"><span style="background: var(--leaf)"></span><p><b>Banana Leaf</b>Nav, primary buttons</p></div>
+        <div class="swatch"><span style="background: var(--teh)"></span><p><b>Teh Tarik</b>Cards, borders</p></div>
+        <div class="swatch"><span style="background: var(--sambal)"></span><p><b>Sambal</b>Highlights, chilli icons</p></div>
+        <div class="swatch"><span style="background: var(--cream)"></span><p><b>Coconut Cream</b>Page background, a shade deeper</p></div>
+        <div class="swatch"><span style="background: var(--ink)"></span><p><b>Ink</b>Text, outlines</p></div>
+        <div class="swatch"><span style="background: var(--leaf-deep)"></span><p><b>Leaf, deep</b>Small green text</p></div>
+        <div class="swatch"><span style="background: var(--sambal-deep)"></span><p><b>Sambal, deep</b>Small red text, red buttons</p></div>
+        <div class="swatch"><span style="background: var(--yolk)"></span><p><b>Yolk and cheeks</b>Tiny sparks only</p></div>
+      </div>
+    </section>
+
+    <div class="sg-grid">
+      <section>
+        <h2>Type</h2>
+        <div class="type-row"><small>Fredoka Bold, H1 and logo, 64px</small><h1>Hungry yet?</h1></div>
+        <div class="type-row"><small>Fredoka Bold, H2, 36px</small><h2 style="margin:0">Meet the Buddies</h2></div>
+        <div class="type-row"><small>Poppins Regular, body, 16px on 1.6</small><p>Two hungry buddies. Thirteen states. Way too many dishes. Follow Nasi Lemak-chan and Teh Tarik-kun as they hunt down Malaysia’s tastiest bites.</p></div>
+      </section>
+
+      <section>
+        <h2>Buttons and tags</h2>
+        <div class="row">
+          <a class="button" href="#">Jom, let’s go!</a>
+          <a class="button button--white" href="#">Meet the buddies</a>
+        </div>
+        <div class="row" style="margin-top: var(--space-lg)">
+          <a class="button button--leaf" href="#">Play Makan Rush!</a>
+          <button class="button" disabled>Coming soon</button>
+        </div>
+        <ul class="tags" style="margin-top: var(--space-lg)">
+          <li class="tag tag--ink">cute</li><li class="tag tag--ink">chibi</li><li class="tag tag--ink">warm mamak nights</li>
+        </ul>
+        <div style="margin-top: var(--space-lg)">
+          <p style="font-family: var(--font-display); font-weight: 600; margin-bottom: var(--space-xs)">Satay animation</p>
+          <div class="chillies" role="img" aria-label="Skill: 2 of 3 chillies">
+            <svg class="chilli" viewBox="0 0 24 24"><path d="M17 3c1 2 0 3-1 4-4 1-8 6-10 13 6-2 11-6 12-11 1-1 2-2 1-5z"/></svg>
+            <svg class="chilli" viewBox="0 0 24 24"><path d="M17 3c1 2 0 3-1 4-4 1-8 6-10 13 6-2 11-6 12-11 1-1 2-2 1-5z"/></svg>
+            <svg class="chilli chilli--off" viewBox="0 0 24 24"><path d="M17 3c1 2 0 3-1 4-4 1-8 6-10 13 6-2 11-6 12-11 1-1 2-2 1-5z"/></svg>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section>
+      <h2>Stickers</h2>
+      <div class="sg-grid">
+        <article class="sticker buddy fill-leaf tilt-left sticker--lift">
+          <div class="stage">Nasi Lemak-chan artwork</div>
+          <h3>Nasi Lemak-chan</h3>
+          <ul class="tags"><li class="tag">cheerful</li><li class="tag">clumsy</li><li class="tag">loves spicy</li></ul>
+          <p>Coconut rice body, banana-leaf hood, egg slice and a sambal dollop. Always mid-bounce.</p>
+        </article>
+        <article class="sticker buddy fill-teh tilt-right sticker--lift">
+          <div class="stage">Teh Tarik-kun artwork</div>
+          <h3>Teh Tarik-kun</h3>
+          <ul class="tags"><li class="tag">cool</li><li class="tag">chill</li><li class="tag">show-off</li></ul>
+          <p>A mamak glass of pulled milk tea with a foam fringe. Signature move: the long pour.</p>
+        </article>
+        <section class="sticker buddy tilt-slight" style="padding: var(--space-lg)">
+          <h3 style="margin-top:0">Welcome! Hungry yet?</h3>
+          <p style="margin-block: var(--space-xs) var(--space-lg)">The buddies saved you a seat. Ready to makan?</p>
+          <div class="row"><a class="button" href="#">Jom, let’s go!</a></div>
+        </section>
+      </div>
+    </section>
+
+    <div class="sg-grid">
+      <section>
+        <h2>Tiffin accordion</h2>
+        <div class="tiffin">
+          <details class="tier--leaf" open><summary>What is Makan Buddies?</summary><p>A food trip site starring two chibi foodies.</p></details>
+          <details class="tier--teh"><summary>Why food?</summary><p>Food is how most visitors meet Malaysia first.</p></details>
+          <details class="tier--sambal"><summary>Who did what?</summary><p>Roles for Maxwell and Aleeya go here.</p></details>
+        </div>
+      </section>
+      <section>
+        <h2>Textures</h2>
+        <div class="textures">
+          <div class="sticker texture-leaf tilt-left" title="Banana-leaf stripes"></div>
+          <div class="sticker texture-sambal tilt-right" title="Sambal polka dots"></div>
+          <div class="sticker texture-teh tilt-slight" title="Teh tarik pour lines"></div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</body>
+</html>

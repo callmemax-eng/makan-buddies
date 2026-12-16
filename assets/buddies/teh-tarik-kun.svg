@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Teh Tarik-kun, a cool glass of pulled milk tea with a foam fringe</title>
+  <style>
+    .ink { stroke: #3b2a1e; stroke-linejoin: round; stroke-linecap: round; }
+    #mug { transform-origin: 100px 184px; animation: sway 3.2s ease-in-out infinite; }
+    #fringe { transform-box: fill-box; transform-origin: left top; animation: flick 3.2s ease-in-out infinite; }
+    #spark { transform-box: fill-box; transform-origin: center; animation: twinkle 1.6s ease-in-out infinite; }
+    @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    @keyframes flick { 0%, 40%, 60%, 100% { transform: rotate(0); } 50% { transform: rotate(-22deg); } }
+    @keyframes twinkle { 0%, 100% { transform: scale(.7) rotate(0); } 50% { transform: scale(1.15) rotate(20deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <ellipse cx="100" cy="188" rx="48" ry="7" fill="#3b2a1e" opacity=".2"/>
+  <g id="mug">
+    <!-- handle -->
+    <path d="M136 104 C168 102 170 154 132 152" fill="none" stroke="#3b2a1e" stroke-width="18" stroke-linecap="round"/>
+    <path d="M136 104 C168 102 170 154 132 152" fill="none" stroke="#f3e6d6" stroke-width="8" stroke-linecap="round"/>
+    <!-- glass of teh tarik -->
+    <path class="ink" d="M56 84 L144 84 L133 174 Q132 182 124 182 L76 182 Q68 182 67 174 Z" fill="#c69c6d" stroke-width="5"/>
+    <path d="M70 100 L76 162" stroke="#fffcf5" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <!-- foam -->
+    <path class="ink" d="M50 90 C38 90 38 70 54 68 C54 52 74 46 84 56 C90 42 114 42 120 54 C130 44 150 52 146 68 C160 70 160 90 148 90 Z" fill="#fffcf5" stroke-width="5"/>
+    <path id="fringe" class="ink" d="M120 66 C134 70 138 88 128 98 C130 88 126 80 118 76 Z" fill="#fffcf5" stroke-width="4"/>
+    <!-- cool half-closed eyes -->
+    <path d="M78 120 Q87 130 96 120 Z M104 120 Q113 130 122 120 Z" fill="#3b2a1e"/>
+    <path class="ink" d="M75 119 L99 119 M101 119 L125 119" stroke-width="5" fill="none"/>
+    <path class="ink" d="M78 108 L96 112 M104 112 L122 108" stroke-width="4" fill="none"/>
+    <!-- cheeks and smirk -->
+    <ellipse cx="72" cy="138" rx="8" ry="4.5" fill="#ff9eb0"/>
+    <ellipse cx="128" cy="138" rx="8" ry="4.5" fill="#ff9eb0"/>
+    <path class="ink" d="M92 142 Q104 150 114 138" stroke-width="4" fill="none"/>
+  </g>
+  <!-- sparkle -->
+  <path id="spark" class="ink" d="M166 40 L171 54 L185 59 L171 64 L166 78 L161 64 L147 59 L161 54 Z" fill="#ffc233" stroke-width="3"/>
+</svg>

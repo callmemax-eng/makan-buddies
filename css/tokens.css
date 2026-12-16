@@ -1,0 +1,96 @@
+/* ============================================================
+   Makan Buddies: design tokens
+   Every colour, font, size, corner, outline and shadow the site
+   uses is named here. Nothing else in the CSS writes a raw value.
+   Change a token here and the whole site updates.
+   ============================================================ */
+
+:root {
+  /* ---------- 1. Brand colours (from the moodboard) ---------- */
+  --leaf: #4caf50;      /* Banana Leaf: nav, primary buttons, big shapes */
+  --teh: #c69c6d;       /* Teh Tarik: cards, borders, secondary */
+  --sambal: #e63946;    /* Sambal: highlights, big buttons, chilli icons */
+  --cream: #f6eddc;     /* Coconut Cream, a shade deeper so white die-cut borders show */
+  --ink: #3b2a1e;       /* text and every outline */
+  --cheeks: #ff9eb0;    /* blush on the buddies */
+  --yolk: #ffc233;      /* egg yolk, stars, small sparks */
+  --white: #fffdf8;     /* inner panels, a warm white */
+  --die: #fffcf5;       /* the die-cut sticker border, white warmed a touch */
+
+  /* Soft tints for the panels behind characters */
+  --leaf-tint: #eaf3e3;
+  --teh-tint: #f3e6d6;
+
+  /* Text-safe versions: 4.5:1 contrast or better on cream (WCAG AA) */
+  --leaf-deep: #2e7d32;
+  --sambal-deep: #c62835;
+  --ink-soft: #6b5444;  /* secondary text */
+
+  /* ---------- 2. Roles: what each colour is FOR ---------- */
+  --color-paper: var(--cream);
+  --color-paper-2: var(--teh-tint);
+  --color-paper-3: var(--leaf-tint);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-soft);
+  --color-muted: var(--ink-soft);
+  --color-rule: var(--teh);
+  --color-accent: var(--leaf);
+  --color-accent-ink: var(--ink);       /* text that sits ON banana leaf */
+  --color-focus: var(--sambal-deep);
+  --color-error: var(--sambal-deep);
+  --color-success: var(--leaf-deep);
+
+  /* ---------- 3. Fonts ---------- */
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;  /* headings, buttons, logo */
+  --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;  /* everything you read */
+  --font-outlier: var(--font-body);
+
+  /* ---------- 4. Type scale ---------- */
+  --text-xs: 0.8125rem;   /* 13px: tags */
+  --text-sm: 0.875rem;    /* 14px: captions */
+  --text-md: 1rem;        /* 16px: body */
+  --text-lg: 1.25rem;     /* 20px: lead text */
+  --text-title: clamp(1.375rem, 0.75vw + 1rem, 1.75rem);   /* card titles */
+  --text-section: clamp(1.875rem, 2vw + 1rem, 2.25rem);    /* H2, 36px max */
+  --text-display: clamp(2.75rem, 4vw + 1rem, 4rem);        /* H1, 64px max */
+
+  /* ---------- 5. Sticker material: die-cut, corners, shadows ---------- */
+  --die-cut: 6px solid var(--die);        /* white border around every sticker */
+  --die-cut-thin: 4px solid var(--die);   /* buttons and tags */
+  --outline: 3px solid var(--ink);        /* character art and small icons only */
+  --radius-card: 22px;
+  --radius-inner: 14px;                   /* a panel inside a sticker */
+  --radius-pill: 999px;
+  --shadow-card: 5px 6px 0 var(--ink);    /* hard, flat, no blur: the sticker lifting off */
+  --shadow-press: 1px 1px 0 var(--ink);   /* pressed flat */
+  --tilt-left: rotate(-3deg);             /* stickers lean, never all the same way */
+  --tilt-right: rotate(2.5deg);
+  --tilt-slight: rotate(-1deg);
+
+  /* ---------- 6. Spacing (an 8px rhythm) ---------- */
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+
+  /* ---------- 7. Page width ---------- */
+  --container: 1200px;
+  --gutter: 48px;
+  --gap-columns: 32px;
+  --section-gap: 112px;
+
+  /* ---------- 8. Motion ---------- */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);  /* overshoots a little: bouncy */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+
+  /* ---------- 9. Layers ---------- */
+  --z-raised: 10; --z-sticky-nav: 300; --z-modal: 400;
+}
+
+/* Smaller screens: tighter page edges and gaps */
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap: 80px; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap: 64px; --gap-columns: 16px; --shadow-card: 4px 4px 0 var(--ink); }
+}

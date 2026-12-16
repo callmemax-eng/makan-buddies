@@ -1,0 +1,57 @@
+/* ============================================================
+   Makan Buddies: interactions
+   1. Welcome pop-up (Home)
+   2. Background switcher (Home, applied on every page)
+   3. Fun-fact reveal (Characters)
+   4. Tiffin accordion: one tier open at a time (About)
+   ============================================================ */
+
+// 1. Welcome pop-up: shows once per visit (per browser tab session)
+const welcome = document.getElementById("welcome");
+if (welcome && typeof welcome.showModal === "function") {
+  let seen = false;
+  try { seen = sessionStorage.getItem("mb-welcomed") === "yes"; } catch (e) {}
+  if (!seen) {
+    setTimeout(() => welcome.showModal(), 400);
+    welcome.addEventListener("close", () => {
+      try { sessionStorage.setItem("mb-welcomed", "yes"); } catch (e) {}
+    });
+  }
+}
+
+// 2. Background switcher: remembers the choice across pages and visits
+const bgButtons = document.querySelectorAll(".bg-option");
+const savedBg = document.documentElement.dataset.bg || "";
+bgButtons.forEach((button) => {
+  button.setAttribute("aria-pressed", String(button.dataset.bg === savedBg));
+  button.addEventListener("click", () => {
+    const choice = button.dataset.bg;
+    if (choice) {
+      document.documentElement.dataset.bg = choice;
+    } else {
+      delete document.documentElement.dataset.bg;
+    }
+    try { localStorage.setItem("mb-bg", choice); } catch (e) {}
+    bgButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+  });
+});
+
+// 3. Fun facts: tap a buddy to show or hide its fact
+document.querySelectorAll(".buddy-stage-button").forEach((button) => {
+  const fact = document.getElementById(button.getAttribute("aria-controls"));
+  button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!open));
+    fact.hidden = open;
+  });
+});
+
+// 4. Tiffin accordion: opening one tier closes the others
+// (Newer browsers do this from the shared name="tiffin"; this covers older ones.)
+const tiers = document.querySelectorAll(".tiffin details");
+tiers.forEach((tier) => {
+  tier.addEventListener("toggle", () => {
+    if (!tier.open) return;
+    tiers.forEach((other) => { if (other !== tier) other.open = false; });
+  });
+});
