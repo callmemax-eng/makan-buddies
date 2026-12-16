@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 44"><title>Plate</title>
+<ellipse cx="80" cy="24" rx="74" ry="16" fill="#fffcf5" stroke="#3b2a1e" stroke-width="5"/>
+<ellipse cx="80" cy="21" rx="46" ry="7" fill="none" stroke="#c69c6d" stroke-width="4"/>
+<path d="M8 22 Q4 34 18 36" stroke="#4caf50" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
