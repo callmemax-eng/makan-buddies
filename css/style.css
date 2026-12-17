@@ -447,3 +447,60 @@ html[data-bg="teh"] body { background: repeating-linear-gradient(180deg, var(--t
   .game-card p { font-size: var(--text-sm); }
   .game-result { margin-block: var(--space-xs) var(--space-sm); }
 }
+
+/* ---------- Makan Rush! round two: pause, I'm full, mamak board ---------- */
+.game-icons { flex-wrap: wrap; gap: var(--space-xs); }
+.game-icons img { width: 36px; height: 36px; }
+.game-pause-button {
+  position: absolute; right: var(--space-md); top: calc(var(--space-md) + 3rem);
+  z-index: var(--z-raised);
+  font-family: var(--font-display); font-weight: 600; font-size: var(--text-sm);
+  color: var(--ink); background: var(--die);
+  border: var(--outline); border-radius: var(--radius-pill);
+  padding: var(--space-xs) var(--space-md);
+  box-shadow: var(--shadow-press);
+  cursor: pointer;
+  transition: transform 160ms ease-out;
+}
+.game-pause-button:hover { transform: translateY(-2px); }
+.game-pause-button:active { transform: translateY(1px); }
+.game-pause-button[hidden] { display: none; }
+.game-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
+.game-link {
+  display: inline-block; margin-top: var(--space-sm);
+  background: none; border: 0; padding: var(--space-xs);
+  font: 600 var(--text-sm) var(--font-body); color: var(--ink-soft);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.game-link:hover { color: var(--ink); }
+.game-pause-button:focus-visible, .game-link:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.caught { flex-wrap: wrap; row-gap: var(--space-xs); }
+
+/* How to play on a wooden mamak signboard */
+.mamak-board {
+  position: relative;
+  color: var(--cream);
+  background:
+    repeating-linear-gradient(176deg, transparent 0 7px, color-mix(in oklab, var(--wood-dark) 45%, transparent) 7px 8px, transparent 8px 19px),
+    repeating-linear-gradient(180deg, var(--wood) 0 64px, var(--wood-dark) 64px 67px, var(--wood-light) 67px 131px, var(--wood-dark) 131px 134px);
+  border: 10px solid var(--wood-frame);
+  border-radius: var(--radius-inner);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  transform: var(--tilt-right);
+}
+/* four nails in the corners */
+.mamak-board::before {
+  content: ""; position: absolute; inset: 8px;
+  background:
+    radial-gradient(circle at 6px 6px, var(--teh) 0 4px, transparent 5px) top left / 12px 12px no-repeat,
+    radial-gradient(circle at 6px 6px, var(--teh) 0 4px, transparent 5px) top right / 12px 12px no-repeat,
+    radial-gradient(circle at 6px 6px, var(--teh) 0 4px, transparent 5px) bottom left / 12px 12px no-repeat,
+    radial-gradient(circle at 6px 6px, var(--teh) 0 4px, transparent 5px) bottom right / 12px 12px no-repeat;
+  pointer-events: none;
+}
+.mamak-board h2 { color: var(--yolk); margin-bottom: var(--space-md); }
+.mamak-board .steps li::before { box-shadow: 2px 3px 0 var(--wood-frame); }
+@media (max-width: 40rem) {
+  .mamak-board { padding: var(--space-lg) var(--space-md) var(--space-md); transform: none; }
+}

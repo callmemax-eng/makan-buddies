@@ -25,6 +25,10 @@
   --leaf-deep: #2e7d32;
   --sambal-deep: #c62835;
   --ink-soft: #6b5444;  /* secondary text */
+  --wood: #7a4a24;       /* mamak signboard plank; cream text 6.4:1 */
+  --wood-dark: #6e4220;  /* darker plank and grain */
+  --wood-light: #8b5a2b; /* lighter plank; cream text 5.0:1 */
+  --wood-frame: #4a2c14; /* board frame */
 
   /* ---------- 2. Roles: what each colour is FOR ---------- */
   --color-paper: var(--cream);

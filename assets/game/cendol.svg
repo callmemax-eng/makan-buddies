@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><title>Cendol</title>
-<path d="M12 22 L68 22 L60 70 Q59 74 55 74 L25 74 Q21 74 20 70 Z" fill="#fffcf5" stroke="#3b2a1e" stroke-width="5" stroke-linejoin="round"/>
-<path d="M16 34 L64 34 L60 62 L20 62 Z" fill="#f3e6d6"/>
-<path d="M24 42 q4 3 8 0 M38 46 q4 3 8 0 M30 54 q4 3 8 0 M46 54 q4 3 8 0" stroke="#4caf50" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-<path d="M20 30 Q40 18 60 30" stroke="#6b4226" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<path d="M14 40 Q40 10 66 40 Z" fill="#fffcf5" stroke="#3b2a1e" stroke-width="4" stroke-linejoin="round"/>
+<path d="M22 36 q4 -6 8 0 M34 30 q4 -6 8 0 M46 34 q4 -6 8 0" stroke="#4caf50" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M30 22 Q34 30 30 38 M44 20 Q48 28 46 38" stroke="#7a3e12" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g fill="#8e1b24" stroke="#3b2a1e" stroke-width="1.5"><circle cx="38" cy="36" r="3.4"/><circle cx="52" cy="38" r="3"/><circle cx="26" cy="38" r="3"/><circle cx="40" cy="26" r="3"/></g>
+<path d="M8 40 L72 40 Q70 66 40 70 Q10 66 8 40 Z" fill="#4caf50" stroke="#3b2a1e" stroke-width="5" stroke-linejoin="round"/>
+<path d="M14 48 Q40 54 66 48" stroke="#fffcf5" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M30 70 L50 70 L52 76 L28 76 Z" fill="#4caf50" stroke="#3b2a1e" stroke-width="4" stroke-linejoin="round"/></svg>

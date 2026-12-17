@@ -6,7 +6,8 @@
    3. Items fall from the top; the player moves the plate
    4. Food: +10 points and its name pops up. Chilli padi: -1 life
    5. Time and lives left? Keep playing (back to 3)
-   6. No: game over, show score and high score, Play again
+   6. No: game over, show score and high score, Play again or I'm full
+   Pause (button, P or Esc) stops mid-game: Resume, Restart or Quit
    ============================================================ */
 
 (() => {
@@ -26,6 +27,12 @@
   const finalBest = document.getElementById("final-best");
   const finalNote = document.getElementById("final-note");
   const caughtList = document.getElementById("final-caught");
+  const pauseScreen = document.getElementById("game-pause");
+  const pauseButton = document.getElementById("game-pause-button");
+  const resumeButton = document.getElementById("game-resume");
+  const restartButton = document.getElementById("game-restart");
+  const quitButton = document.getElementById("game-quit");
+  const fullButton = document.getElementById("game-full");
 
   // ---------- Colours come from the site's tokens, never hard-coded ----------
   const css = getComputedStyle(document.documentElement);
@@ -33,6 +40,8 @@
   const INK = color("--ink");
   const LEAF_DEEP = color("--leaf-deep");
   const SAMBAL_DEEP = color("--sambal-deep");
+  const SAMBAL = color("--sambal");
+  const YOLK = color("--yolk");
 
   // ---------- The game world is 800 x 600, scaled to fit the screen ----------
   const W = 800;
@@ -47,6 +56,10 @@
     { name: "Roti canai", img: load("assets/game/roti.svg"), points: 10 },
     { name: "Satay", img: load("assets/game/satay.svg"), points: 10 },
     { name: "Cendol", img: load("assets/game/cendol.svg"), points: 10 },
+    { name: "Kuih lapis", img: load("assets/game/kuih-lapis.svg"), points: 10 },
+    { name: "Karipap", img: load("assets/game/karipap.svg"), points: 10 },
+    { name: "Laksa", img: load("assets/game/laksa.svg"), points: 10 },
+    { name: "Rendang ayam", img: load("assets/game/rendang.svg"), points: 10 },
   ];
   const CHILLI = { name: "Chilli padi", img: load("assets/game/chilli.svg"), chilli: true };
   const plateImg = load("assets/game/plate.svg");
@@ -71,7 +84,7 @@
     spawnTimer = 0;
     plateX = W / 2;
     targetX = null;
-    caught = { "Roti canai": 0, "Satay": 0, "Cendol": 0 };
+    caught = Object.fromEntries(FOODS.map((f) => [f.name, 0]));
     updateHud();
   }
 
@@ -162,7 +175,9 @@
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
+    const t = performance.now() / 1000;
     for (const item of items) {
+      if (item.kind.chilli) drawFlare(item.x, item.y, t);
       ctx.save();
       ctx.translate(item.x, item.y);
       ctx.rotate(item.angle);
@@ -183,6 +198,34 @@
     ctx.globalAlpha = 1;
   }
 
+  // A pulsing warning flare behind every chilli padi, so it stands out
+  function drawFlare(x, y, t) {
+    const pulse = 0.5 + 0.5 * Math.sin(t * 8);
+    ctx.save();
+    ctx.translate(x, y);
+    // spiky rays
+    ctx.rotate(t * 1.5);
+    ctx.fillStyle = YOLK;
+    ctx.globalAlpha = 0.75;
+    ctx.beginPath();
+    const spikes = 10, outer = 50 + pulse * 6, inner = 30;
+    for (let i = 0; i < spikes * 2; i++) {
+      const r = i % 2 ? inner : outer;
+      const a = (i / (spikes * 2)) * Math.PI * 2;
+      ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    ctx.closePath();
+    ctx.fill();
+    // hot red core
+    ctx.globalAlpha = 0.35 + pulse * 0.25;
+    ctx.fillStyle = SAMBAL;
+    ctx.beginPath();
+    ctx.arc(0, 0, 34, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+
   function updateHud() {
     hudScore.textContent = `Score ${score}`;
     hudLives.textContent = `Lives ${lives}`;
@@ -197,11 +240,41 @@
     state = "playing";
     startScreen.hidden = true;
     overScreen.hidden = true;
+    pauseScreen.hidden = true;
+    pauseButton.hidden = false;
     canvas.focus();
+  }
+
+  // Stop mid-game
+  function pauseGame() {
+    if (state !== "playing") return;
+    state = "paused";
+    keys.left = keys.right = false;
+    pauseScreen.hidden = false;
+    resumeButton.focus();
+  }
+  function resumeGame() {
+    if (state !== "paused") return;
+    state = "playing";
+    pauseScreen.hidden = true;
+    lastTime = performance.now();
+    canvas.focus();
+  }
+  // Back to the start screen without playing
+  function toStart() {
+    reset();
+    state = "start";
+    items = [];
+    overScreen.hidden = true;
+    pauseScreen.hidden = true;
+    pauseButton.hidden = true;
+    startScreen.hidden = false;
+    playButton.focus();
   }
 
   function endGame() {
     state = "over";
+    pauseButton.hidden = true;
     let best = 0;
     try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) {}
     const isNewBest = score > best;
@@ -214,16 +287,28 @@
     finalNote.textContent = lives <= 0 ? "Too much chilli padi!" : "Time’s up!";
     if (isNewBest && score > 0) finalNote.textContent += " New high score!";
     caughtList.innerHTML = Object.entries(caught)
+      .filter(([, n]) => n > 0)
       .map(([name, n]) => `<li><span>${name}</span><b>${n}</b></li>`).join("");
+    if (!caughtList.innerHTML) caughtList.innerHTML = "<li><span>Nothing yet, perut kosong!</span></li>";
     overScreen.hidden = false;
     againButton.focus();
   }
 
   playButton.addEventListener("click", startGame);
   againButton.addEventListener("click", startGame);
+  pauseButton.addEventListener("click", pauseGame);
+  resumeButton.addEventListener("click", resumeGame);
+  restartButton.addEventListener("click", startGame);
+  quitButton.addEventListener("click", toStart);
+  fullButton.addEventListener("click", toStart);
 
   // ---------- Controls ----------
   window.addEventListener("keydown", (e) => {
+    if ((e.key === "p" || e.key === "P" || e.key === "Escape") && (state === "playing" || state === "paused")) {
+      e.preventDefault();
+      state === "playing" ? pauseGame() : resumeGame();
+      return;
+    }
     if (state !== "playing") return;
     if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { keys.left = true; e.preventDefault(); }
     if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { keys.right = true; e.preventDefault(); }
@@ -243,8 +328,7 @@
 
   // Pause when the tab is hidden, so the timer is fair
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && state === "playing") state = "paused";
-    else if (!document.hidden && state === "paused") state = "playing";
+    if (document.hidden) pauseGame();
   });
 
   // ---------- Sharp on retina screens ----------
