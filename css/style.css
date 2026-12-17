@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=3");
+@import url("./base.css?v=3");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
