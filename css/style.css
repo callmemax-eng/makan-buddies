@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css?v=4");
-@import url("./base.css?v=4");
+@import url("./tokens.css?v=5");
+@import url("./base.css?v=5");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
@@ -522,3 +522,35 @@ html[data-bg="teh"] body { background: repeating-linear-gradient(180deg, var(--t
   .game-result dd { font-size: var(--text-lg); }
   .game-result { margin-block: var(--space-xs); }
 }
+
+/* ---------- Receipt: the price list before a game, your bill after ---------- */
+#receipt { filter: drop-shadow(5px 6px 0 var(--ink)); scroll-margin-top: var(--space-xl); }
+#receipt:focus { outline: none; }
+#receipt:focus-visible .receipt { outline: 3px solid var(--color-focus); }
+.receipt {
+  --zigzag: 18px;
+  width: min(100%, 27rem);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--die);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transform: var(--tilt-slight);
+  /* torn zig-zag paper edges, top and bottom */
+  mask:
+    conic-gradient(from 135deg at top, transparent, var(--ink) 1deg 89deg, transparent 90deg) top / var(--zigzag) 51% repeat-x,
+    conic-gradient(from -45deg at bottom, transparent, var(--ink) 1deg 89deg, transparent 90deg) bottom / var(--zigzag) 51% repeat-x;
+}
+.receipt-shop { font-family: var(--font-display); font-weight: 700; font-size: var(--text-section); text-align: center; margin: 0; color: var(--sambal-deep); }
+.receipt h2 { font-size: var(--text-lg); text-align: center; margin: var(--space-xs) 0; }
+.receipt-meta { font-size: var(--text-sm); color: var(--ink-soft); text-align: center; margin: 0 auto var(--space-md); padding-bottom: var(--space-md); border-bottom: 2px dashed var(--ink-soft); }
+.receipt-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.receipt-table thead th { font-weight: 600; color: var(--ink-soft); padding-bottom: var(--space-xs); }
+.receipt-table th, .receipt-table td { padding: var(--space-xs) 0; text-align: left; }
+.receipt-table tbody th { font-weight: 400; }
+.receipt-table td:nth-child(2), .receipt-table th:nth-child(2) { text-align: center; color: var(--ink-soft); }
+.receipt-table td:last-child, .receipt-table th:last-child { text-align: right; }
+.receipt-totals tr:first-child > * { border-top: 2px dashed var(--ink-soft); padding-top: var(--space-sm); }
+.receipt-totals tr:first-child > * { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); }
+.receipt-note { text-align: center; font-size: var(--text-sm); margin: var(--space-md) auto 0; padding-top: var(--space-md); border-top: 2px dashed var(--ink-soft); }
+#game-over .game-link[href] { display: block; margin: 0 auto var(--space-xs); }

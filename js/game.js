@@ -26,7 +26,12 @@
   const finalScore = document.getElementById("final-score");
   const finalBest = document.getElementById("final-best");
   const finalNote = document.getElementById("final-note");
-  const caughtList = document.getElementById("final-caught");
+  // The receipt under the game
+  const receiptTitle = document.getElementById("receipt-title");
+  const receiptMeta = document.getElementById("receipt-meta");
+  const receiptLines = document.getElementById("receipt-lines");
+  const receiptTotals = document.getElementById("receipt-totals");
+  const receiptNote = document.getElementById("receipt-note");
   const pauseScreen = document.getElementById("game-pause");
   const pauseButton = document.getElementById("game-pause-button");
   const resumeButton = document.getElementById("game-resume");
@@ -286,12 +291,43 @@
     finalBest.textContent = best;
     finalNote.textContent = lives <= 0 ? "Too much chilli padi!" : "Time’s up!";
     if (isNewBest && score > 0) finalNote.textContent += " New high score!";
-    caughtList.innerHTML = Object.entries(caught)
-      .filter(([, n]) => n > 0)
-      .map(([name, n]) => `<li><span>${name}</span><b>${n}</b></li>`).join("");
-    if (!caughtList.innerHTML) caughtList.innerHTML = "<li><span>Nothing yet, perut kosong!</span></li>";
+    printReceipt(best, isNewBest && score > 0);
     overScreen.hidden = false;
     againButton.focus();
+  }
+
+  // ---------- The receipt: what you caught, like a mamak bill ----------
+  function row(cells) {
+    const tr = document.createElement("tr");
+    cells.forEach((text, i) => {
+      const td = document.createElement(i === 0 ? "th" : "td");
+      if (i === 0) td.scope = "row";
+      td.textContent = text;
+      tr.append(td);
+    });
+    return tr;
+  }
+
+  function printReceipt(best, isNewBest) {
+    const now = new Date();
+    receiptTitle.textContent = "Your receipt";
+    receiptMeta.textContent = `${now.toLocaleDateString("en-GB")}, ${now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}. Table 1, Makan Rush!`;
+    receiptLines.replaceChildren();
+    let lines = 0;
+    for (const food of FOODS) {
+      const n = caught[food.name];
+      if (!n) continue;
+      receiptLines.append(row([food.name, `${n} × ${food.points}`, `${n * food.points}`]));
+      lines += 1;
+    }
+    const chillies = START_LIVES - lives;
+    if (chillies > 0) receiptLines.append(row(["Chilli padi", `${chillies} × 1 life`, `−${chillies} ${chillies === 1 ? "life" : "lives"}`]));
+    if (!lines && !chillies) receiptLines.append(row(["Nothing caught", "", "0"]));
+    receiptTotals.replaceChildren(
+      row(["Total", "", `${score} points`]),
+      row(["High score", "", `${best} points`])
+    );
+    receiptNote.textContent = isNewBest ? "New high score! Terima kasih, come makan again." : "Terima kasih, come makan again.";
   }
 
   playButton.addEventListener("click", startGame);
