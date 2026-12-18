@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css?v=7");
-@import url("./base.css?v=7");
+@import url("./tokens.css?v=8");
+@import url("./base.css?v=8");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
@@ -568,3 +568,11 @@ html[data-bg="teh"] body { background: repeating-linear-gradient(180deg, var(--t
 .receipt-table tbody th { white-space: nowrap; }
 #food-title { margin-bottom: var(--space-sm); }
 .page-head .page-intro { font-size: var(--text-md); max-width: 60ch; margin-top: var(--space-md); color: var(--ink-soft); }
+
+/* Home highlights: little drawings sitting on top of each card */
+.highlight { position: relative; margin-top: 72px; height: calc(100% - 72px); }
+.highlight-topper { position: absolute; left: var(--space-lg); bottom: calc(100% - 10px); display: flex; align-items: flex-end; gap: var(--space-xs); pointer-events: none; }
+.highlight-topper img { display: block; width: 76px; height: 76px; }
+.highlight-topper .topper-stall { width: 120px; height: 94px; }
+.topper-food img { width: 48px; height: 48px; }
+.topper-food img:nth-child(odd) { transform: rotate(-10deg); }

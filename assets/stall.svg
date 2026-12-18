@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 110"><title>Mamak stall</title>
+<g stroke="#3b2a1e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 40 L30 100 M110 40 L110 100" fill="none"/>
+<rect x="18" y="72" width="104" height="18" rx="4" fill="#c69c6d"/>
+<path d="M10 16 L130 16 L134 36 L6 36 Z" fill="#fffcf5"/>
+<path d="M30 16 L26 36 M50 16 L48 36 M70 16 L70 36 M90 16 L92 36 M110 16 L114 36" stroke-width="3"/>
+<path d="M10 16 L30 16 L26 36 L6 36 Z M50 16 L70 16 L70 36 L48 36 Z M90 16 L110 16 L114 36 L92 36 Z" fill="#e63946"/>
+<path d="M6 36 q8 12 16 0 q8 12 16 0 q8 12 16 0 q8 12 16 0 q8 12 16 0 q8 12 16 0 q8 12 16 0 q8 12 16 0" fill="#e63946"/>
+<path d="M60 6 L80 6 L84 16 L56 16 Z" fill="#ffc233"/></g>
+<g fill="#3b2a1e"><circle cx="48" cy="66" r="6" fill="#ffc233" stroke="#3b2a1e" stroke-width="3"/><path d="M84 70 L96 70 L94 58 L86 58 Z" fill="#c69c6d" stroke="#3b2a1e" stroke-width="3" stroke-linejoin="round"/></g></svg>
