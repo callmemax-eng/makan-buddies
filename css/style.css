@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css?v=12");
-@import url("./base.css?v=12");
+@import url("./tokens.css?v=13");
+@import url("./base.css?v=13");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
@@ -649,8 +649,8 @@ html[data-dish] body::before { opacity: 0.18; }
   border-top: 8px solid var(--wood-frame);
   filter: drop-shadow(0 5px 0 var(--ink));
   mask:
-    linear-gradient(var(--ink) 0 0) top / 100% calc(100% - 24px) no-repeat,
-    radial-gradient(circle 24px at 50% 0, var(--ink) 98%, transparent) bottom / 48px 24px repeat-x;
+    linear-gradient(var(--ink) 0 0) left top / 100% calc(100% - 24px) no-repeat,
+    radial-gradient(circle 24px at 50% 0, var(--ink) 98%, transparent) left bottom / 48px 24px repeat-x;
 }
 /* Gallery of work */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--space-lg); }
