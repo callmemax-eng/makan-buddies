@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;600&display=swap">
   <!-- Bootstrap first, our styles after so ours win -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
   <!-- Apply the saved background before the page paints, so it never flashes -->
   <script>try { const bg = localStorage.getItem("mb-bg"); if (bg) document.documentElement.dataset.bg = bg; const dish = localStorage.getItem("mb-dish"); if (dish) document.documentElement.dataset.dish = dish; } catch (e) {}</script>
 </head>
@@ -36,6 +36,7 @@
   </nav>
 
   <main id="main">
+    <div class="awning" aria-hidden="true"></div>
     <header class="page-head container">
       <h1>Our Menu</h1>
       <p>What each of us brings to the table.</p>
@@ -94,6 +95,39 @@
             </article>
           </div>
         </div>
+        <h2 class="section">Work I’m proud of</h2>
+        <div class="gallery mt-1">
+          <figure class="gallery-item is-empty">
+            <img src="assets/maxwell/photo-1.jpg" alt="Photo 1 from Maxwell’s work">
+            <div class="slot-empty" aria-hidden="true"><b>Photo 1</b><span>assets/maxwell/photo-1.jpg</span></div>
+            <figcaption>Caption for photo 1</figcaption>
+          </figure>
+          <figure class="gallery-item is-empty">
+            <img src="assets/maxwell/photo-2.jpg" alt="Photo 2 from Maxwell’s work">
+            <div class="slot-empty" aria-hidden="true"><b>Photo 2</b><span>assets/maxwell/photo-2.jpg</span></div>
+            <figcaption>Caption for photo 2</figcaption>
+          </figure>
+          <figure class="gallery-item is-empty">
+            <img src="assets/maxwell/photo-3.jpg" alt="Photo 3 from Maxwell’s work">
+            <div class="slot-empty" aria-hidden="true"><b>Photo 3</b><span>assets/maxwell/photo-3.jpg</span></div>
+            <figcaption>Caption for photo 3</figcaption>
+          </figure>
+          <figure class="gallery-item is-empty">
+            <img src="assets/maxwell/photo-4.jpg" alt="Photo 4 from Maxwell’s work">
+            <div class="slot-empty" aria-hidden="true"><b>Photo 4</b><span>assets/maxwell/photo-4.jpg</span></div>
+            <figcaption>Caption for photo 4</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item--video is-empty">
+            <video src="assets/maxwell/video-1.mp4" controls preload="metadata" playsinline></video>
+            <div class="slot-empty" aria-hidden="true"><b>Video 1</b><span>assets/maxwell/video-1.mp4</span></div>
+            <figcaption>Caption for video 1</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item--video is-empty">
+            <video src="assets/maxwell/video-2.mp4" controls preload="metadata" playsinline></video>
+            <div class="slot-empty" aria-hidden="true"><b>Video 2</b><span>assets/maxwell/video-2.mp4</span></div>
+            <figcaption>Caption for video 2</figcaption>
+          </figure>
+        </div>
       </div>
       <div class="tab-pane fade" id="aleeya" role="tabpanel" aria-labelledby="aleeya-tab" tabindex="0">
         <div class="row g-4 align-items-stretch">
@@ -139,6 +173,39 @@
             </article>
           </div>
         </div>
+        <h2 class="section">Work I’m proud of</h2>
+        <div class="gallery mt-1">
+          <figure class="gallery-item is-empty">
+            <img src="assets/aleeya/photo-1.jpg" alt="Photo 1 from Aleeya’s work">
+            <div class="slot-empty" aria-hidden="true"><b>Photo 1</b><span>assets/aleeya/photo-1.jpg</span></div>
+            <figcaption>Caption for photo 1</figcaption>
+          </figure>
+          <figure class="gallery-item is-empty">
+            <img src="assets/aleeya/photo-2.jpg" alt="Photo 2 from Aleeya’s work">
+            <div class="slot-empty" aria-hidden="true"><b>Photo 2</b><span>assets/aleeya/photo-2.jpg</span></div>
+            <figcaption>Caption for photo 2</figcaption>
+          </figure>
+          <figure class="gallery-item is-empty">
+            <img src="assets/aleeya/photo-3.jpg" alt="Photo 3 from Aleeya’s work">
+            <div class="slot-empty" aria-hidden="true"><b>Photo 3</b><span>assets/aleeya/photo-3.jpg</span></div>
+            <figcaption>Caption for photo 3</figcaption>
+          </figure>
+          <figure class="gallery-item is-empty">
+            <img src="assets/aleeya/photo-4.jpg" alt="Photo 4 from Aleeya’s work">
+            <div class="slot-empty" aria-hidden="true"><b>Photo 4</b><span>assets/aleeya/photo-4.jpg</span></div>
+            <figcaption>Caption for photo 4</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item--video is-empty">
+            <video src="assets/aleeya/video-1.mp4" controls preload="metadata" playsinline></video>
+            <div class="slot-empty" aria-hidden="true"><b>Video 1</b><span>assets/aleeya/video-1.mp4</span></div>
+            <figcaption>Caption for video 1</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item--video is-empty">
+            <video src="assets/aleeya/video-2.mp4" controls preload="metadata" playsinline></video>
+            <div class="slot-empty" aria-hidden="true"><b>Video 2</b><span>assets/aleeya/video-2.mp4</span></div>
+            <figcaption>Caption for video 2</figcaption>
+          </figure>
+        </div>
       </div>
       </div>
     </section>
@@ -163,6 +230,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js?v=11"></script>
+  <script src="js/main.js?v=12"></script>
 </body>
 </html>

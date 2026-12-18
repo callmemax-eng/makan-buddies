@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css?v=11");
-@import url("./base.css?v=11");
+@import url("./tokens.css?v=12");
+@import url("./base.css?v=12");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
@@ -640,3 +640,36 @@ html[data-dish] body::before { opacity: 0.18; }
 .banner-shot-link:hover .banner-shot { transform: rotate(0deg) scale(1.02); }
 @media (max-width: 47.99rem) { .banner--split { grid-template-columns: minmax(0, 1fr); } .banner-shot { transform: rotate(1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .banner-shot { transition: none; } }
+
+/* ---------- Our Menu: the stall ---------- */
+/* Striped awning with a scalloped edge, hanging under the nav */
+.awning {
+  height: 72px;
+  background: repeating-linear-gradient(90deg, var(--sambal) 0 48px, var(--die) 48px 96px);
+  border-top: 8px solid var(--wood-frame);
+  filter: drop-shadow(0 5px 0 var(--ink));
+  mask:
+    linear-gradient(var(--ink) 0 0) top / 100% calc(100% - 24px) no-repeat,
+    radial-gradient(circle 24px at 50% 0, var(--ink) 98%, transparent) bottom / 48px 24px repeat-x;
+}
+/* Gallery of work */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--space-lg); }
+.gallery-item { margin: 0; }
+.gallery-item img, .gallery-item video, .slot-empty {
+  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+  border: var(--die-cut); border-radius: var(--radius-inner); box-shadow: var(--shadow-card); background: var(--ink);
+}
+.gallery-item--video video, .gallery-item--video .slot-empty { aspect-ratio: 16 / 9; }
+.gallery-item .slot-empty { display: none; }
+.gallery-item.is-empty img, .gallery-item.is-empty video { display: none; }
+.gallery-item.is-empty .slot-empty {
+  display: grid; place-content: center; gap: var(--space-xs); text-align: center;
+  background: var(--teh-tint); border-style: dashed; border-color: var(--teh); box-shadow: none;
+  color: var(--ink-soft); font-size: var(--text-xs); padding: var(--space-md);
+}
+.slot-empty b { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
+.slot-empty span { overflow-wrap: anywhere; }
+.gallery-item figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); }
+.gallery-item:nth-child(odd) img, .gallery-item:nth-child(odd) video { transform: rotate(-1deg); }
+.gallery-item:nth-child(even) img, .gallery-item:nth-child(even) video { transform: rotate(1deg); }
+#maxwell .gallery, #aleeya .gallery { margin-top: var(--space-md); }

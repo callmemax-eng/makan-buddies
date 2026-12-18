@@ -88,3 +88,17 @@ document.querySelectorAll(".hanger").forEach((hanger) => {
   hanger.addEventListener("focusin", () => swing(1));
   hanger.addEventListener("animationend", () => hanger.classList.remove("swing"));
 });
+
+/* Our Menu gallery: a slot shows its photo or video once the file is uploaded,
+   and a friendly placeholder until then */
+document.querySelectorAll(".gallery-item").forEach((item) => {
+  const media = item.querySelector("img, video");
+  const show = () => item.classList.remove("is-empty");
+  if (media.tagName === "IMG") {
+    if (media.complete && media.naturalWidth) show();
+    media.addEventListener("load", show);
+  } else {
+    if (media.readyState >= 1) show();
+    media.addEventListener("loadedmetadata", show);
+  }
+});
