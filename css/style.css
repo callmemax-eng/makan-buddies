@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css?v=15");
-@import url("./base.css?v=15");
+@import url("./tokens.css?v=17");
+@import url("./base.css?v=17");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
@@ -674,21 +674,19 @@ html[data-dish] body::before { opacity: 0.18; }
 .gallery-item:nth-child(even) img, .gallery-item:nth-child(even) video { transform: rotate(1deg); }
 #maxwell .gallery, #aleeya .gallery { margin-top: var(--space-md); }
 
-/* Our Menu: an old wooden photo frame, cartoon style, pinned to the profile card */
+/* Our Menu: an old wooden photo frame, cartoon style, hung at the top of the profile card */
 .profile-intro { position: relative; }
-.profile-intro h2, .profile-intro .role { padding-right: 9.5rem; }
 .photo-frame {
-  position: absolute; top: calc(var(--space-lg) * -1); right: var(--space-lg); margin: 0;
-  width: 8.5rem; padding: var(--space-sm);
+  position: relative; margin: calc(var(--space-2xl) * -1) 0 var(--space-lg) auto;
+  width: min(14rem, 70%); padding: var(--space-md);
   background: repeating-linear-gradient(100deg, var(--wood) 0 7px, var(--wood-dark) 7px 9px, var(--wood-light) 9px 16px);
   border: 3px solid var(--ink); border-radius: var(--radius-inner);
   box-shadow: inset 0 0 0 3px var(--wood-frame), 6px 6px 0 var(--ink);
-  transform: rotate(6deg);
+  transform: rotate(4deg);
 }
 .photo-frame img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--ink); background: var(--cream); }
 .photo-frame img.is-buddy { object-fit: contain; padding: var(--space-xs); }
 .frame-nail { position: absolute; top: calc(var(--space-sm) * -1); left: 50%; width: 14px; height: 14px; transform: translateX(-50%); border-radius: 50%; background: var(--yolk); border: 3px solid var(--ink); }
-@media (max-width: 30rem) { .photo-frame { width: 6rem; } .profile-intro h2, .profile-intro .role { padding-right: 6.5rem; } }
 .profile-intro .actions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
 #maxwell-served, #aleeya-served { scroll-margin-top: 6rem; }
 .gallery-item img { object-position: 50% 30%; }
