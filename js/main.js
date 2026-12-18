@@ -55,3 +55,19 @@ tiers.forEach((tier) => {
     tiers.forEach((other) => { if (other !== tier) other.open = false; });
   });
 });
+
+/* Hanging signs on Home: swing away from where the pointer comes in */
+document.querySelectorAll(".hanger").forEach((hanger) => {
+  const swing = (dir) => {
+    hanger.style.setProperty("--dir", dir);
+    hanger.classList.remove("swing");
+    void hanger.offsetWidth; // restart the animation
+    hanger.classList.add("swing");
+  };
+  hanger.addEventListener("pointerenter", (e) => {
+    const box = hanger.getBoundingClientRect();
+    swing(e.clientX < box.left + box.width / 2 ? -1 : 1);
+  });
+  hanger.addEventListener("focusin", () => swing(1));
+  hanger.addEventListener("animationend", () => hanger.classList.remove("swing"));
+});

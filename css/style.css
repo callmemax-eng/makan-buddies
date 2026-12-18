@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css?v=8");
-@import url("./base.css?v=8");
+@import url("./tokens.css?v=9");
+@import url("./base.css?v=9");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
@@ -576,3 +576,30 @@ html[data-bg="teh"] body { background: repeating-linear-gradient(180deg, var(--t
 .highlight-topper .topper-stall { width: 120px; height: 94px; }
 .topper-food img { width: 48px; height: 48px; }
 .topper-food img:nth-child(odd) { transform: rotate(-10deg); }
+
+/* Home highlights as signs hanging from a nail; they swing when touched */
+.hanger {
+  --hang: 0deg; --dir: 1; --string: 120px;
+  position: relative;
+  height: 100%;
+  padding-top: var(--string);
+  transform-origin: 50% 0;
+  transform: rotate(var(--hang));
+}
+.hang-string { position: absolute; top: 0; left: var(--space-xl); right: var(--space-xl); width: calc(100% - 2 * var(--space-xl)); height: calc(var(--string) + 8px); overflow: visible; pointer-events: none; }
+.hang-string path { fill: none; stroke: var(--ink); stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.hang-nail { position: absolute; top: 0; left: 50%; width: 14px; height: 14px; transform: translate(-50%, -25%); border-radius: 50%; background: var(--teh); border: 3px solid var(--ink); }
+.hanger .highlight { margin-top: 0; height: 100%; position: relative; z-index: 1; }
+.hanger .highlight-topper { left: 50%; transform: translateX(-50%); }
+a.sticker.highlight:hover { transform: none; }
+.hanger.swing { animation: swing 1.6s cubic-bezier(0.25, 0.6, 0.3, 1); }
+@keyframes swing {
+  0%   { transform: rotate(var(--hang)); }
+  14%  { transform: rotate(calc(var(--hang) + var(--dir) * 8deg)); }
+  34%  { transform: rotate(calc(var(--hang) - var(--dir) * 5deg)); }
+  54%  { transform: rotate(calc(var(--hang) + var(--dir) * 3deg)); }
+  74%  { transform: rotate(calc(var(--hang) - var(--dir) * 1.5deg)); }
+  100% { transform: rotate(var(--hang)); }
+}
+@media (prefers-reduced-motion: reduce) { .hanger.swing { animation: none; } }
+@media (max-width: 47.99rem) { .hanger { --string: 96px; } }
