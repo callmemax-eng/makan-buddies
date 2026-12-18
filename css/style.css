@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css?v=17");
-@import url("./base.css?v=17");
+@import url("./tokens.css?v=18");
+@import url("./base.css?v=18");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
@@ -690,3 +690,26 @@ html[data-dish] body::before { opacity: 0.18; }
 .profile-intro .actions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
 #maxwell-served, #aleeya-served { scroll-margin-top: 6rem; }
 .gallery-item img { object-position: 50% 30%; }
+
+/* A page head set inside the old wooden frame (About Us) */
+.wood-frame {
+  position: relative; max-width: 52rem; padding: var(--space-xl) var(--space-2xl);
+  background: var(--die);
+  border: 3px solid var(--ink); border-radius: var(--radius-inner);
+  box-shadow:
+    inset 0 0 0 var(--space-md) var(--wood),
+    inset 0 0 0 calc(var(--space-md) + 3px) var(--ink),
+    8px 8px 0 var(--ink);
+  transform: rotate(-1deg);
+}
+.wood-frame::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  padding: var(--space-md);
+  background: repeating-linear-gradient(100deg, var(--wood) 0 7px, var(--wood-dark) 7px 9px, var(--wood-light) 9px 16px);
+  mask: linear-gradient(var(--ink) 0 0) content-box exclude, linear-gradient(var(--ink) 0 0);
+}
+.wood-frame > * { position: relative; }
+.wood-frame h1, .wood-frame p { margin-left: var(--space-md); margin-right: var(--space-md); }
+.wood-frame h1 { margin-top: var(--space-md); }
+.wood-frame p:last-child { margin-bottom: var(--space-md); }
+@media (max-width: 47.99rem) { .wood-frame { padding: var(--space-lg); transform: none; } }
