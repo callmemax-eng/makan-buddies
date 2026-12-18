@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css?v=9");
-@import url("./base.css?v=9");
+@import url("./tokens.css?v=10");
+@import url("./base.css?v=10");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
@@ -603,3 +603,32 @@ a.sticker.highlight:hover { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hanger.swing { animation: none; } }
 @media (max-width: 47.99rem) { .hanger { --string: 96px; } }
+
+/* Pick your vibe + Pick your dish, side by side */
+.pickers { display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: stretch; }
+.pickers .bg-picker { flex: 1 1 18rem; width: auto; }
+.pickers .bg-picker h3 { margin-bottom: var(--space-xs); }
+.picker-hint { font-size: var(--text-sm); color: var(--ink-soft); margin-bottom: var(--space-md); }
+.dish-option { display: grid; place-items: center; background: var(--white); padding: 0; }
+.dish-option img { width: 40px; height: 40px; }
+.dish-option span { font-size: var(--text-xs); font-weight: 600; color: var(--ink); }
+
+/* The chosen dish, repeated faintly behind every page */
+body { isolation: isolate; }
+html[data-dish] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--dish-url);
+  background-size: 160px 160px;
+  opacity: 0.16;
+}
+html[data-dish="roti"]       { --dish-url: url("../assets/patterns/roti.svg"); }
+html[data-dish="satay"]      { --dish-url: url("../assets/patterns/satay.svg"); }
+html[data-dish="cendol"]     { --dish-url: url("../assets/patterns/cendol.svg"); }
+html[data-dish="kuih-lapis"] { --dish-url: url("../assets/patterns/kuih-lapis.svg"); }
+html[data-dish="karipap"]    { --dish-url: url("../assets/patterns/karipap.svg"); }
+html[data-dish="laksa"]      { --dish-url: url("../assets/patterns/laksa.svg"); }
+html[data-dish="rendang"]    { --dish-url: url("../assets/patterns/rendang.svg"); }
+.dish-option { width: 52px; height: 52px; }
+.dish-option img { width: 34px; height: 34px; }
+.pickers .bg-picker:last-child .bg-options { gap: var(--space-xs); }
+html[data-dish] body::before { opacity: 0.18; }

@@ -1,7 +1,7 @@
 /* ============================================================
    Makan Buddies: interactions
    1. Welcome pop-up (Home)
-   2. Background switcher (Home, applied on every page)
+   2. Background switcher and dish pattern (Home, applied on every page)
    3. Fun-fact reveal (Characters)
    4. Tiffin accordion: one tier open at a time (About)
    ============================================================ */
@@ -20,7 +20,7 @@ if (welcome && typeof welcome.showModal === "function") {
 }
 
 // 2. Background switcher: remembers the choice across pages and visits
-const bgButtons = document.querySelectorAll(".bg-option");
+const bgButtons = document.querySelectorAll(".bg-option[data-bg]");
 const savedBg = document.documentElement.dataset.bg || "";
 bgButtons.forEach((button) => {
   button.setAttribute("aria-pressed", String(button.dataset.bg === savedBg));
@@ -33,6 +33,23 @@ bgButtons.forEach((button) => {
     }
     try { localStorage.setItem("mb-bg", choice); } catch (e) {}
     bgButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+  });
+});
+
+// 2b. Dish pattern: your favourite dish repeated across the page background
+const dishButtons = document.querySelectorAll(".dish-option");
+const savedDish = document.documentElement.dataset.dish || "";
+dishButtons.forEach((button) => {
+  button.setAttribute("aria-pressed", String(button.dataset.dish === savedDish));
+  button.addEventListener("click", () => {
+    const choice = button.dataset.dish;
+    if (choice) {
+      document.documentElement.dataset.dish = choice;
+    } else {
+      delete document.documentElement.dataset.dish;
+    }
+    try { localStorage.setItem("mb-dish", choice); } catch (e) {}
+    dishButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
   });
 });
 
