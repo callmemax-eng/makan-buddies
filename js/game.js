@@ -297,12 +297,19 @@
   }
 
   // ---------- The receipt: what you caught, like a mamak bill ----------
-  function row(cells) {
+  function row(cells, icon) {
     const tr = document.createElement("tr");
     cells.forEach((text, i) => {
       const td = document.createElement(i === 0 ? "th" : "td");
-      if (i === 0) td.scope = "row";
-      td.textContent = text;
+      if (i === 0) {
+        td.scope = "row";
+        if (icon) {
+          const img = document.createElement("img");
+          img.className = "receipt-icon"; img.src = icon; img.alt = "";
+          td.append(img);
+        }
+      }
+      td.append(text);
       tr.append(td);
     });
     return tr;
@@ -317,11 +324,11 @@
     for (const food of FOODS) {
       const n = caught[food.name];
       if (!n) continue;
-      receiptLines.append(row([food.name, `${n} × ${food.points}`, `${n * food.points}`]));
+      receiptLines.append(row([food.name, `${n} × ${food.points}`, `${n * food.points}`], food.img.getAttribute("src")));
       lines += 1;
     }
     const chillies = START_LIVES - lives;
-    if (chillies > 0) receiptLines.append(row(["Chilli padi", `${chillies} × 1 life`, `−${chillies} ${chillies === 1 ? "life" : "lives"}`]));
+    if (chillies > 0) receiptLines.append(row(["Chilli padi", `${chillies} × 1 life`, `−${chillies} ${chillies === 1 ? "life" : "lives"}`], CHILLI.img.getAttribute("src")));
     if (!lines && !chillies) receiptLines.append(row(["Nothing caught", "", "0"]));
     receiptTotals.replaceChildren(
       row(["Total", "", `${score} points`]),

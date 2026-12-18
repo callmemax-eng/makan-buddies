@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css?v=5");
-@import url("./base.css?v=5");
+@import url("./tokens.css?v=6");
+@import url("./base.css?v=6");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
@@ -554,3 +554,16 @@ html[data-bg="teh"] body { background: repeating-linear-gradient(180deg, var(--t
 .receipt-totals tr:first-child > * { font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); }
 .receipt-note { text-align: center; font-size: var(--text-sm); margin: var(--space-md) auto 0; padding-top: var(--space-md); border-top: 2px dashed var(--ink-soft); }
 #game-over .game-link[href] { display: block; margin: 0 auto var(--space-xs); }
+
+/* Receipt on the left, food guide on the right */
+@media (min-width: 62rem) { .receipt { margin-inline: 0; } }
+.receipt-icon { display: inline-block; width: 24px; height: 24px; margin-right: var(--space-sm); vertical-align: middle; }
+.food-lead { margin-bottom: var(--space-lg); }
+.food-guide { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); }
+.food-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.food-card img { width: 64px; height: 64px; background: var(--die); border: var(--outline); border-radius: var(--radius-inner); padding: var(--space-xs); box-shadow: var(--shadow-press); }
+.food-card h3 { font-size: var(--text-md); margin: 0 0 var(--space-xs); }
+.food-card p { font-size: var(--text-sm); margin: 0; color: var(--ink-soft); }
+@media (max-width: 40rem) { .food-guide { grid-template-columns: minmax(0, 1fr); } }
+.receipt-table tbody th { white-space: nowrap; }
+#food-title { margin-bottom: var(--space-sm); }
