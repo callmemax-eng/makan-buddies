@@ -45,8 +45,10 @@
   --color-success: var(--leaf-deep);
 
   /* ---------- 3. Fonts ---------- */
-  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;  /* headings, buttons, logo */
-  --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;  /* everything you read */
+  /* The "Fallback" fonts (defined at the bottom of this file) stand in while
+     Fredoka and Poppins download, sized to match them so nothing jumps */
+  --font-display: "Fredoka", "Fredoka Fallback", "Fredoka Fallback Android", ui-rounded, system-ui, sans-serif;  /* headings, buttons, logo */
+  --font-body: "Poppins", "Poppins Fallback", "Poppins Fallback Android", ui-sans-serif, system-ui, sans-serif;  /* everything you read */
   --font-outlier: var(--font-body);
 
   /* ---------- 4. Type scale ---------- */
@@ -97,4 +99,47 @@
 }
 @media (max-width: 40rem) {
   :root { --gutter: 16px; --section-gap: 64px; --gap-columns: 16px; --shadow-card: 4px 4px 0 var(--ink); }
+}
+
+/* ---------- Fallback fonts: stop the page jumping when the web fonts arrive ----------
+   On a phone, the page first draws with a built-in font, then swaps to Fredoka
+   and Poppins once they download. Different letter widths made lines re-wrap and
+   push everything down. These faces resize Arial (iPhone, Mac, Windows) and
+   Roboto (Android) to the same width and line height as our fonts, so the swap
+   happens in place. Numbers measured from the font files themselves. */
+@font-face {
+  font-family: "Fredoka Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  font-weight: 600 700;
+  size-adjust: 94.71%; ascent-override: 102.84%; descent-override: 24.92%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fredoka Fallback Android";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 700;
+  size-adjust: 100.62%; ascent-override: 96.80%; descent-override: 23.46%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Poppins Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 400;
+  size-adjust: 112.20%; ascent-override: 93.59%; descent-override: 31.20%; line-gap-override: 8.91%;
+}
+@font-face {
+  font-family: "Poppins Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  font-weight: 600 700;
+  size-adjust: 106.63%; ascent-override: 98.47%; descent-override: 32.82%; line-gap-override: 9.38%;
+}
+@font-face {
+  font-family: "Poppins Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 400;
+  size-adjust: 112.70%; ascent-override: 93.17%; descent-override: 31.06%; line-gap-override: 8.87%;
+}
+@font-face {
+  font-family: "Poppins Fallback Android";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 700;
+  size-adjust: 113.29%; ascent-override: 92.69%; descent-override: 30.90%; line-gap-override: 8.83%;
 }

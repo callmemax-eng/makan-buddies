@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css?v=18");
-@import url("./base.css?v=18");
+@import url("./tokens.css?v=20");
+@import url("./base.css?v=20");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
@@ -25,7 +25,8 @@
 .tilt-right { transform: var(--tilt-right); }
 .tilt-slight { transform: var(--tilt-slight); }
 /* Hover: the sticker straightens and lifts */
-a.sticker:hover, .sticker--lift:hover { transform: rotate(0) translateY(-4px); }
+/* Hover lifts only on devices with a real mouse; on phones a tap would leave it stuck lifted */
+@media (hover: hover) { a.sticker:hover, .sticker--lift:hover { transform: rotate(0) translateY(-4px); } }
 
 /* Fills: colour as the sticker itself, with ink type on top */
 .fill-leaf { background: var(--leaf); color: var(--ink); }
@@ -53,7 +54,7 @@ a.sticker:hover, .sticker--lift:hover { transform: rotate(0) translateY(-4px); }
   cursor: pointer;
   transition: transform var(--dur-short) var(--ease-bounce);
 }
-.button:hover { transform: translateY(-3px) rotate(-1deg); }          /* peels up a little */
+@media (hover: hover) { .button:hover { transform: translateY(-3px) rotate(-1deg); } }  /* peels up a little (mouse only) */
 .button:active { transform: translate(4px, 5px); box-shadow: var(--shadow-press); }  /* pressed flat */
 .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .button[disabled], .button[aria-disabled="true"] {
@@ -264,7 +265,7 @@ a.sticker:hover, .sticker--lift:hover { transform: rotate(0) translateY(-4px); }
   cursor: pointer;
   transition: transform var(--dur-short) var(--ease-bounce);
 }
-.bg-option:hover { transform: translateY(-3px); }
+@media (hover: hover) { .bg-option:hover { transform: translateY(-3px); } }
 .bg-option[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 3px; }
 .bg-option--cream { background: var(--cream); }
 
@@ -404,7 +405,7 @@ html[data-bg="teh"] body { background: repeating-linear-gradient(180deg, var(--t
 }
 .game-stage canvas:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
 .game-hud { z-index: var(--z-raised); pointer-events: none; }
-.game-hud span { background: var(--die); padding: 2px var(--space-sm); border-radius: var(--radius-pill); }
+.game-hud span { font-variant-numeric: tabular-nums; background: var(--die); padding: 2px var(--space-sm); border-radius: var(--radius-pill); }
 .game-screen {
   position: absolute; inset: 0;
   z-index: var(--z-raised);
@@ -462,7 +463,7 @@ html[data-bg="teh"] body { background: repeating-linear-gradient(180deg, var(--t
   cursor: pointer;
   transition: transform 160ms ease-out;
 }
-.game-pause-button:hover { transform: translateY(-2px); }
+@media (hover: hover) { .game-pause-button:hover { transform: translateY(-2px); } }
 .game-pause-button:active { transform: translateY(1px); }
 .game-pause-button[hidden] { display: none; }
 .game-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
@@ -637,7 +638,7 @@ html[data-dish] body::before { opacity: 0.18; }
 .banner--split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: var(--space-xl); align-items: center; }
 .banner-shot-link { display: block; }
 .banner-shot { display: block; width: 100%; height: auto; border: var(--die-cut); border-radius: var(--radius-inner); box-shadow: var(--shadow-card); transform: rotate(3deg); transition: transform 200ms ease-out; }
-.banner-shot-link:hover .banner-shot { transform: rotate(0deg) scale(1.02); }
+@media (hover: hover) { .banner-shot-link:hover .banner-shot { transform: rotate(0deg) scale(1.02); } }
 @media (max-width: 47.99rem) { .banner--split { grid-template-columns: minmax(0, 1fr); } .banner-shot { transform: rotate(1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .banner-shot { transition: none; } }
 
