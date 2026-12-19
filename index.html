@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;600&display=swap">
   <!-- Bootstrap first, our styles after so ours win -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=19">
   <!-- Apply the saved background before the page paints, so it never flashes -->
   <script>try { const bg = localStorage.getItem("mb-bg"); if (bg) document.documentElement.dataset.bg = bg; const dish = localStorage.getItem("mb-dish"); if (dish) document.documentElement.dataset.dish = dish; } catch (e) {}</script>
 </head>
@@ -68,6 +68,41 @@
               <p class="buddy-name">Teh Tarik-kun</p>
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="buddies-motion-title">
+      <div class="section-head">
+        <h2 id="buddies-motion-title">Say hi to the buddies</h2>
+        <p>Before the trip starts, meet your two guides. Each one was drawn and animated by one of us.</p>
+      </div>
+      <div class="row g-5">
+        <div class="col-md-6">
+          <article class="sticker buddy-intro fill-teh tilt-right">
+            <div class="stage">
+              <video class="buddy-video" autoplay loop muted playsinline preload="metadata"
+                     poster="assets/animations/teh-tarik-kun-poster.jpg"
+                     aria-label="Teh Tarik-kun slides in, flicks his foam fringe, winks and says Tarik lagi, bro!">
+                <source src="assets/animations/teh-tarik-kun.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3>Teh Tarik-kun</h3>
+            <p>Cool, chill and a bit of a show-off. Ask him to pour and he’ll pull the tea sky-high.</p>
+            <p class="credit"><small>Drawn in Illustrator and animated in After Effects by Maxwell</small></p>
+          </article>
+        </div>
+        <div class="col-md-6">
+          <article class="sticker buddy-intro fill-leaf tilt-left">
+            <!-- Aleeya: swap this slot for your 15-second export, e.g.
+                 <video class="buddy-video" autoplay loop muted playsinline poster="assets/animations/nasi-lemak-chan-poster.jpg"><source src="assets/animations/nasi-lemak-chan.mp4" type="video/mp4"></video> -->
+            <div class="stage">
+              <img src="assets/buddies/nasi-lemak-chan.svg" alt="Nasi Lemak-chan, a rice mound in a banana-leaf hood">
+            </div>
+            <h3>Nasi Lemak-chan</h3>
+            <p>Cheerful, clumsy and always mid-bounce. Her animation is cooking and lands here soon.</p>
+            <p class="credit"><small>Animated by Aleeya</small></p>
+          </article>
         </div>
       </div>
     </section>
@@ -178,6 +213,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js?v=18"></script>
+  <script src="js/main.js?v=19"></script>
 </body>
 </html>

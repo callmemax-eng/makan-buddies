@@ -102,3 +102,13 @@ document.querySelectorAll(".gallery-item").forEach((item) => {
     media.addEventListener("loadedmetadata", show);
   }
 });
+
+// Buddy animations: respect reduced-motion by pausing on the poster frame.
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => document.querySelectorAll('.buddy-video').forEach(v => {
+    if (reduce.matches) { v.pause(); v.removeAttribute('autoplay'); } else { v.play().catch(() => {}); }
+  });
+  sync();
+  reduce.addEventListener?.('change', sync);
+})();
