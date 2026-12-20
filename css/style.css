@@ -4,8 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a style tile has no argument yet; the pages carry it */
 /* waive 12: spring easing on buttons and sticker hover only, the moodboard names "bouncy" as the brand motion (playful spring posture) */
 
-@import url("./tokens.css?v=20");
-@import url("./base.css?v=20");
+@import url("./tokens.css?v=21");
+@import url("./base.css?v=21");
 
 /* ============================================================
    Components: the reusable pieces every page is built from
@@ -722,3 +722,174 @@ html[data-dish] body::before { opacity: 0.18; }
 .buddy-intro .stage img { width: 100%; height: 100%; object-fit: contain; }
 .buddy-intro h3 { margin-block: var(--space-lg) var(--space-xs); }
 .buddy-intro .credit { margin-top: var(--space-md); }
+
+/* ============================================================
+   Buddy guides (js/guides.js)
+   A. The page helper: Teh Tarik-kun and Nasi Lemak-chan sit in the
+      bottom-right corner; tap them for a tip about the page.
+   B. The guided tour on Home: they hop from stop to stop, a
+      spotlight rings what they are pointing at, and a speech
+      bubble explains it.
+   Layers: above the page and the sticky nav, below the welcome pop-up.
+   ============================================================ */
+
+/* ---------- A. The pair in the corner ---------- */
+.guides {
+  position: fixed;
+  right: var(--space-md);
+  left: var(--space-md);          /* spans the screen so the bubble can shrink on phones */
+  bottom: var(--space-md);
+  z-index: var(--z-guides);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  pointer-events: none;          /* only the buddies and the bubble take taps */
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.guides > * { pointer-events: auto; }
+/* Out of the way: during the tour, and while a Makan Rush! round is on */
+.guides.is-away { opacity: 0; visibility: hidden; }
+
+.guides-buddies {
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--radius-card);
+}
+.guides-buddies:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+.guide-face {
+  width: var(--guide-size);
+  height: var(--guide-size);
+  object-fit: contain;
+  filter: drop-shadow(2px 3px 0 var(--ink));
+  transform-origin: 50% 100%;
+}
+.guides-buddies .guide-face + .guide-face { margin-left: calc(var(--guide-size) * -0.2); }
+/* Idle: a gentle bounce, the two out of step */
+.guides-buddies .guide-face { animation: guide-idle 2.4s var(--ease-out) infinite; }
+.guides-buddies .guide-face--nasi { animation-delay: -1.2s; }
+@media (hover: hover) { .guides-buddies:hover .guide-face { animation-duration: 0.9s; } }
+@keyframes guide-idle {
+  0%, 60%, 100% { transform: translateY(0) scale(1, 1); }
+  70% { transform: translateY(0) scale(1.06, 0.94); }
+  82% { transform: translateY(-8px) scale(0.96, 1.04); }
+  92% { transform: translateY(0) scale(1.04, 0.96); }
+}
+
+/* ---------- The speech bubble (helper and tour share it) ---------- */
+.guide-bubble {
+  position: relative;
+  width: 20rem;
+  max-width: 100%;
+  padding: var(--space-md) var(--space-lg) var(--space-md);
+  border: var(--die-cut-thin);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  background: var(--white);
+  color: var(--ink);
+}
+.guide-bubble:focus { outline: none; }
+.guide-bubble:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+/* The tail: a little ink-edged triangle pointing at whoever is talking */
+.guide-bubble::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-top: 0;
+  border-left: 0;
+  left: calc(var(--tail-x, 80%) - 9px);
+  bottom: -11px;
+  transform: rotate(45deg);
+}
+.guide-bubble[data-tail="up"]::after { bottom: auto; top: -11px; transform: rotate(-135deg); }
+.guide-speaker {
+  margin: 0 0 var(--space-2xs);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--wood);
+}
+.guide-speaker[data-who="nasi"] { color: var(--leaf-deep); }
+.guide-text { margin: 0 0 var(--space-md); font-size: var(--text-md); line-height: 1.5; }
+.guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); }
+.guide-link {
+  padding: var(--space-2xs) var(--space-2xs);
+  border: 0;
+  background: none;
+  font: 600 var(--text-sm) var(--font-body);
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.guide-link:hover { color: var(--ink); }
+.guide-link:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.guide-link[hidden] { display: none; }
+.button--small { padding: var(--space-xs) var(--space-md); font-size: var(--text-md); box-shadow: var(--shadow-press); }
+.guides-bubble .button--small { margin-left: auto; }
+
+/* The speaker pops up a little when the helper bubble opens */
+.guides[data-talking="teh"] .guide-face--teh,
+.guides[data-talking="nasi"] .guide-face--nasi { animation: guide-talk 0.5s var(--ease-bounce); }
+@keyframes guide-talk {
+  0% { transform: translateY(0) scale(1.1, 0.9); }
+  40% { transform: translateY(-14px) scale(0.94, 1.08); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* ---------- B. The tour ---------- */
+.tour[hidden] { display: none; }
+/* The spotlight: a yolk ring around the stop, the rest of the page dimmed */
+.tour-spot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-tour);
+  border: 3px solid var(--yolk);
+  border-radius: var(--radius-inner);
+  box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--ink) 40%, transparent);
+  pointer-events: none;
+}
+.tour-spot.is-corner { border-radius: var(--radius-card); }
+.tour-actor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-tour);
+  width: var(--guide-size);
+  height: var(--guide-size);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.tour-actor .guide-face { display: block; }
+/* Whoever is talking bobs while the bubble is up */
+.tour-actor.is-talking .guide-face { animation: guide-idle 1.2s var(--ease-out) infinite; }
+.tour-bubble {
+  max-width: calc(100% - 2 * var(--space-sm));  /* fixed, so 100% is the screen width */
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-tour);
+  opacity: 0;
+  pointer-events: none;   /* faded out mid-hop, but keeps keyboard focus */
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.tour-bubble.is-shown { opacity: 1; pointer-events: auto; }
+.tour-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); }
+.tour-count { margin: 0; font-size: var(--text-sm); color: var(--ink-soft); }
+.tour-bubble .guide-actions { gap: var(--space-xs) var(--space-md); }
+.tour-bubble .guide-actions > :first-child { margin-right: auto; } /* Skip on the left, Back and Next on the right */
+
+/* Less motion: no idle bounce, no hopping (the script fades them instead) */
+@media (prefers-reduced-motion: reduce) {
+  .guides-buddies .guide-face,
+  .tour-actor.is-talking .guide-face,
+  .guides[data-talking] .guide-face { animation: none; }
+}

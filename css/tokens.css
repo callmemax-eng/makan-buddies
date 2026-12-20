@@ -90,7 +90,8 @@
   --dur-short: 220ms;
 
   /* ---------- 9. Layers ---------- */
-  --z-raised: 10; --z-sticky-nav: 300; --z-modal: 400;
+  --z-raised: 10; --z-sticky-nav: 300; --z-guides: 350; --z-tour: 360; --z-modal: 400;
+  --guide-size: 64px;   /* the buddies in the corner and on the tour */
 }
 
 /* Smaller screens: tighter page edges and gaps */
@@ -98,7 +99,7 @@
   :root { --gutter: 24px; --section-gap: 80px; }
 }
 @media (max-width: 40rem) {
-  :root { --gutter: 16px; --section-gap: 64px; --gap-columns: 16px; --shadow-card: 4px 4px 0 var(--ink); }
+  :root { --gutter: 16px; --section-gap: 64px; --gap-columns: 16px; --shadow-card: 4px 4px 0 var(--ink); --guide-size: 50px; }
 }
 
 /* ---------- Fallback fonts: stop the page jumping when the web fonts arrive ----------
