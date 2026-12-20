@@ -112,3 +112,13 @@ document.querySelectorAll(".gallery-item").forEach((item) => {
   sync();
   reduce.addEventListener?.('change', sync);
 })();
+
+/* Our Menu: open Aleeya's stall when the link points at it (e.g. from a project page) */
+(() => {
+  const m = location.hash.match(/^#(maxwell|aleeya)/);
+  const tab = m && document.getElementById(m[1] + "-tab");
+  if (!tab || !window.bootstrap) return;
+  bootstrap.Tab.getOrCreateInstance(tab).show();
+  const target = document.querySelector(location.hash);
+  if (target) setTimeout(() => target.scrollIntoView(), 200);
+})();

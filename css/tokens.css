@@ -16,6 +16,8 @@
   --yolk: #ffc233;      /* egg yolk, stars, small sparks */
   --white: #fffdf8;     /* inner panels, a warm white */
   --die: #fffcf5;       /* the die-cut sticker border, white warmed a touch */
+  --scrim: rgb(20 12 6 / 0.82); /* dark gradient under captions on photos */
+  --on-scrim: #ffffff;  /* caption text on that gradient */
 
   /* Soft tints for the panels behind characters */
   --leaf-tint: #eaf3e3;

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project | Makan Buddies</title>
+  <meta name="description" content="A project from the Makan Buddies team: photos, videos and what we did.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;600&display=swap">
+  <!-- Bootstrap first, our styles after so ours win -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css?v=22">
+  <!-- Apply the saved background before the page paints, so it never flashes -->
+  <script>try { const bg = localStorage.getItem("mb-bg"); if (bg) document.documentElement.dataset.bg = bg; const dish = localStorage.getItem("mb-dish"); if (dish) document.documentElement.dataset.dish = dish; } catch (e) {}</script>
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Makan Buddies</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Open the menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="site-menu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="characters.html">Characters</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html" aria-current="page">Our Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="game.html">Makan Rush!</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="page-head container">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol>
+        <li><a href="menu.html">Our Menu</a></li>
+        <li><a id="project-back" href="menu.html">Our Menu</a></li>
+        <li aria-current="page" id="project-crumb">Project</li>
+      </ol></nav>
+      <h1 id="project-title">Project</h1>
+      <p id="project-desc" class="page-intro"></p>
+    </header>
+
+    <section class="section container" aria-label="Photos and videos">
+      <div class="project-gallery" id="project-gallery"></div>
+      <div class="actions mt-5"><a class="button button--white" href="menu.html">Back to Our Menu</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 align-items-end">
+        <div class="col-lg-6"><p class="wordmark">Makan Buddies</p><p>Food Trip Malaysia</p></div>
+        <div class="col-lg-6">
+          <nav aria-label="Footer"><ul class="justify-content-lg-end">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="characters.html">Characters</a></li>
+            <li><a href="menu.html">Our Menu</a></li>
+            <li><a href="game.html">Makan Rush!</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul></nav>
+        </div>
+      </div>
+      <p class="credit">Made by Maxwell and Aleeya for 6750YCOM Advanced Interactive Multimedia, YPC International College.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js?v=20"></script>
+  <script src="js/projects.js?v=1"></script>
+  <script src="js/project.js?v=1"></script>
+  <script src="js/guides.js?v=21"></script>
+</body>
+</html>

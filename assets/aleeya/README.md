@@ -1,10 +1,18 @@
-# Gallery files for Aleeya's stall
+# Files for Aleeya's stall
 
-Upload your files into this folder with these exact names, and they appear on the Our Menu page by themselves:
+- portrait.jpg: a square photo of you for the wooden frame on Our Menu.
 
-- photo-1.jpg, photo-2.jpg, photo-3.jpg, photo-4.jpg (landscape photos work best)
-- video-1.mp4, video-2.mp4 (keep each under about 25 MB)
+## Project galleries
+Each "What I served" card opens a project page. Put that project's files in its own folder here:
 
-To change the caption under each one, edit menu.html and look for "Work I'm proud of".
+- best-creator-award/
+- content-creator-live-host/
+- student-representative/
+- makan-buddies-direction/
 
-- portrait.jpg (a square photo of you for the wooden frame; until then the frame shows your buddy)
+In each folder:
+- cover.jpg: the picture on the card (landscape works best).
+- the photos and videos listed for that project in js/projects.js (1.jpg, 2.mp4 and so on).
+
+To change titles, descriptions, captions or the list of files, edit js/projects.js.
+Photos: .jpg or .png (on iPhone, set Settings > Camera > Formats > Most Compatible). Videos: .mp4 under about 25 MB.
