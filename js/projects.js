@@ -17,8 +17,8 @@ window.MB_PROJECTS = {
     {
       slug: "sheep-campaign",
       title: "Sheep Campaign",
-      summary: "Brand campaign for a mattress maker: concept, production and design.",
-      description: "A brand campaign for a mattress maker, taken from the first idea through filming, editing and the final designs.",
+      summary: "A marketing campaign teasing Joey Mattress’s new flagship store.",
+      description: "A marketing campaign teasing Joey Mattress’s new flagship store, taken from the first idea through filming, editing and the final designs.",
       media: [
         { file: "1.jpg", caption: "Caption for photo 1" },
         { file: "2.jpg", caption: "Caption for photo 2" },
