@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;600&display=swap">
   <!-- Bootstrap first, our styles after so ours win -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css?v=22">
+  <link rel="stylesheet" href="css/style.css?v=23">
   <!-- Apply the saved background before the page paints, so it never flashes -->
   <script>try { const bg = localStorage.getItem("mb-bg"); if (bg) document.documentElement.dataset.bg = bg; const dish = localStorage.getItem("mb-dish"); if (dish) document.documentElement.dataset.dish = dish; } catch (e) {}</script>
 </head>
@@ -109,14 +109,11 @@
 
     <section class="section container" aria-labelledby="explainer-title">
       <div class="section-head">
-        <h2 id="explainer-title">The trip in one minute</h2>
+        <h2 id="explainer-title">The trip in 80 seconds</h2>
         <p>What Makan Buddies is, and why food is the best way into Malaysia.</p>
       </div>
       <div class="sticker">
-        <!-- Replace this slot with the group explainer: <video controls src="assets/explainer.mp4" poster="assets/explainer-poster.jpg"></video> -->
-        <div class="video-slot">
-          <p><b>Explainer video</b>45 to 60 seconds, lands here</p>
-        </div>
+        <video class="explainer" controls preload="none" playsinline src="assets/explainer.mp4" poster="assets/explainer-poster.jpg" width="1280" height="720" aria-label="Makan Buddies explainer video, with captions burned in"></video>
       </div>
     </section>
 
