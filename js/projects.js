@@ -214,6 +214,22 @@ window.MB_PROJECTS = {
         { file: "3.jpg", caption: "Fonts and interface style" },
         { file: "4.jpg", caption: "Page layout plans for the five pages" }
       ]
+    },
+    {
+      slug: "photography",
+      title: "Photography",
+      summary: "Graduation, couple and family portraits, shot on location.",
+      description: "Aleeya photographs graduation, couple and family portraits on location, from big group shots to quiet close-ups. See more at @lensatasya_.",
+      media: [
+        { file: "1.jpg", caption: "Two friends, one graduation walk" },
+        { file: "2.jpg", caption: "The whole graduation crew" },
+        { file: "3.jpg", caption: "Graduation day smiles" },
+        { file: "4.jpg", caption: "A graduate portrait" },
+        { file: "5.jpg", caption: "Celebrating together" },
+        { file: "6.jpg", caption: "Portrait in warm light" },
+        { file: "7.jpg", caption: "By the lake" },
+        { file: "8.jpg", caption: "Family laughs, in colour and black and white" }
+      ]
     }
   ]
 };
