@@ -28,6 +28,8 @@
   title.textContent = project.title;
   desc.textContent = project.description || project.summary;
   crumb.textContent = project.title;
+  // Exactly four items sit in one row of four instead of leaving a column empty
+  if (project.media.length === 4) grid.classList.add("project-gallery--four");
 
   // Placeholder shapes so the layout is visible before files are uploaded
   const shapes = ["4 / 5", "16 / 9", "1 / 1", "3 / 4", "4 / 3", "9 / 16"];

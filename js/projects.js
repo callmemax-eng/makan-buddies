@@ -50,27 +50,15 @@ window.MB_PROJECTS = {
       ]
     },
     {
-      slug: "ypc-corporate-video",
-      title: "YPC corporate video",
-      summary: "Script and shot list for the college’s campus video.",
-      description: "The script and shot list for YPC International College’s campus video.",
+      slug: "bec-leader-retreat",
+      title: "BEC leader retreat",
+      summary: "A series of short interview videos filmed at a church leaders’ retreat.",
+      description: "A four-part series of short interview videos filmed at a BEC leader retreat, with the speaker and members sharing their thoughts on camera.",
       media: [
-        { file: "1.mp4", caption: "Caption for video 1" },
-        { file: "2.jpg", caption: "Caption for photo 2" },
-        { file: "3.jpg", caption: "Caption for photo 3" },
-        { file: "4.jpg", caption: "Caption for photo 4" }
-      ]
-    },
-    {
-      slug: "thunder-scopes",
-      title: "Thunder Scopes UX review",
-      summary: "Usability review and redesign of a telescope shop.",
-      description: "A usability review of an online telescope shop, and a redesign that fixes what users struggled with.",
-      media: [
-        { file: "1.jpg", caption: "Caption for photo 1" },
-        { file: "2.jpg", caption: "Caption for photo 2" },
-        { file: "3.jpg", caption: "Caption for photo 3" },
-        { file: "4.jpg", caption: "Caption for photo 4" }
+        { file: "1.mp4", poster: "1-poster.jpg", sound: true, caption: "The interview with Damian Prakash" },
+        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "The lost sheep activity" },
+        { file: "3.mp4", poster: "3-poster.jpg", sound: true, caption: "The challenge" },
+        { file: "4.mp4", poster: "4-poster.jpg", sound: true, caption: "The final one" }
       ]
     },
     {

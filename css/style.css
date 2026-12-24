@@ -925,3 +925,4 @@ html[data-dish] body::before { opacity: 0.18; }
 .explainer { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-inner); background: var(--ink); }
 .project-item.has-controls figcaption { inset: 0 0 auto 0; padding: var(--space-md) var(--space-md) var(--space-2xl); background: linear-gradient(var(--scrim), transparent); }
 .project-item--wide { column-span: all; margin-bottom: var(--space-lg); }
+.project-gallery--four { columns: 4 12rem; }

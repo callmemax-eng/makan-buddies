@@ -5,9 +5,9 @@
 ## Project galleries
 Each "What I served" card opens a project page. Put that project's files in its own folder here:
 
+- shoebot/
 - sheep-campaign/
-- ypc-corporate-video/
-- thunder-scopes/
+- bec-leader-retreat/
 - vlog-workshop/
 
 In each folder:
