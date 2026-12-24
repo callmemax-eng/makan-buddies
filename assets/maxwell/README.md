@@ -11,6 +11,7 @@ Each "What I served" card opens a project page. Put that project's files in its 
 - bec-leader-retreat/
 - vlog-workshop/
 - mattress-makers-jb/
+- mattress-makers/
 
 In each folder:
 - cover.jpg: the picture on the card (landscape works best).

@@ -97,6 +97,24 @@ window.MB_PROJECTS = {
       ]
     },
     {
+      slug: "mattress-makers",
+      title: "Mattress Makers",
+      summary: "Social videos for Mattress Makers: store tours, event recaps and a behind-the-scenes series.",
+      description: "Short social videos for Mattress Makers, from teasers and store tours to event recaps, episodes of their series and a look behind the factory.",
+      media: [
+        { file: "1.mp4", poster: "1-poster.jpg", sound: true, caption: "Teaser 2" },
+        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "Space tour: the only mattress store you need" },
+        { file: "3.mp4", poster: "3-poster.jpg", sound: true, caption: "MMJB space walkthrough" },
+        { file: "4.mp4", poster: "4-poster.jpg", sound: true, caption: "MMJB event recap: the open house" },
+        { file: "5.mp4", poster: "5-poster.jpg", sound: true, caption: "MMJB episode 6" },
+        { file: "6.mp4", poster: "6-poster.jpg", sound: true, caption: "Episode 9" },
+        { file: "7.mp4", poster: "7-poster.jpg", sound: true, caption: "Behind Mattress Makers" },
+        { file: "8.mp4", poster: "8-poster.jpg", sound: true, caption: "Behind the factory" },
+        { file: "9.mp4", poster: "9-poster.jpg", sound: true, caption: "Trusting the right people" },
+        { file: "10.jpg", caption: "With the crew" }
+      ]
+    },
+    {
       slug: "bec-leader-retreat",
       title: "BEC leader retreat",
       summary: "A series of short interview videos filmed at a church leaders’ retreat.",
