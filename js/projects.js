@@ -158,39 +158,45 @@ window.MB_PROJECTS = {
   ],
   aleeya: [
     {
+      slug: "vortex-malaysia",
+      title: "VORTEX Malaysia website",
+      summary: "Designed and built the whole website for a gym equipment brand and private club in Kuala Lumpur.",
+      description: "Aleeya designed and built the whole website for VORTEX Malaysia, a gym equipment brand and private club in Kuala Lumpur. It has an equipment catalogue, gym setup services, club membership details and a layout that works on phones.",
+      media: [
+        { file: "1.jpg", caption: "The home page" },
+        { file: "2.jpg", caption: "The equipment catalogue" },
+        { file: "3.jpg", caption: "The Private Club 1013 page" },
+        { file: "4.jpg", caption: "The home page on a phone" }
+      ]
+    },
+    {
+      slug: "mrvet",
+      title: "Mr.Vet",
+      summary: "Video editor and talent for Mr.Vet’s social videos.",
+      description: "Aleeya worked on Mr.Vet’s social videos as both video editor and talent, editing the clips and appearing on camera.",
+      media: [
+        { file: "1.mp4", poster: "1-poster.jpg", sound: true, caption: "A visit to a new pet shop in Johor Bahru" },
+        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "Why cats love sitting on laptops" }
+      ]
+    },
+    {
+      slug: "farmina",
+      title: "Farmina Pet Foods",
+      summary: "Video editor and talent for Farmina Pet Foods’ social videos.",
+      description: "Aleeya worked on Farmina Pet Foods’ social videos as both video editor and talent, editing the clips and appearing on camera.",
+      media: [
+        { file: "1.mp4", poster: "1-poster.jpg", sound: true, caption: "Pet Minions: choosing the right food for your pet" },
+        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "Seria Pet Mart: the Farmina Genius Club" },
+        { file: "3.mp4", poster: "3-poster.jpg", sound: true, caption: "Urban Tails: joining the Farmina Genius Club" }
+      ]
+    },
+    {
       slug: "best-creator-award",
       title: "Best Creator Award 2025",
       summary: "Named Petour Malaysia’s top creator for fun, engaging, high-impact content.",
-      description: "Petour Malaysia named Aleeya its top creator of 2025 for fun, engaging, high-impact content.",
+      description: "Petour Malaysia named Aleeya its top creator of 2025 for fun, engaging, high-impact content. Aleeya also gained more than 1 million overall post views in less than 2 weeks.",
       media: [
-        { file: "1.jpg", caption: "Caption for photo 1" },
-        { file: "2.jpg", caption: "Caption for photo 2" },
-        { file: "3.jpg", caption: "Caption for photo 3" },
-        { file: "4.mp4", caption: "Caption for video 4" }
-      ]
-    },
-    {
-      slug: "content-creator-live-host",
-      title: "Content creator and live host",
-      summary: "Petour Malaysia, 2025 to now: social content, live sessions, brand collabs, campaigns and event booths.",
-      description: "At Petour Malaysia since 2025: creating social content, hosting live sessions, and helping with brand collaborations, campaigns and event booths.",
-      media: [
-        { file: "1.mp4", caption: "Caption for video 1" },
-        { file: "2.jpg", caption: "Caption for photo 2" },
-        { file: "3.jpg", caption: "Caption for photo 3" },
-        { file: "4.jpg", caption: "Caption for photo 4" }
-      ]
-    },
-    {
-      slug: "student-representative",
-      title: "Student Representative",
-      summary: "2024 to 2026: voiced student ideas and helped plan campus events and campaigns.",
-      description: "From 2024 to 2026, a voice for students’ ideas and feedback, and part of the team planning campus events and campaigns.",
-      media: [
-        { file: "1.jpg", caption: "Caption for photo 1" },
-        { file: "2.jpg", caption: "Caption for photo 2" },
-        { file: "3.jpg", caption: "Caption for photo 3" },
-        { file: "4.jpg", caption: "Caption for photo 4" }
+        { file: "1.jpg", caption: "Top Creators, August 2025" }
       ]
     },
     {
@@ -199,10 +205,10 @@ window.MB_PROJECTS = {
       summary: "Moodboard, colour palette and fonts for this site, plus the food-buddy concept.",
       description: "The creative direction for this website: the tourism theme, the food-buddy idea, the moodboard, colour palette and fonts, and the design of both buddies.",
       media: [
-        { file: "1.jpg", caption: "Caption for photo 1" },
-        { file: "2.jpg", caption: "Caption for photo 2" },
-        { file: "3.jpg", caption: "Caption for photo 3" },
-        { file: "4.jpg", caption: "Caption for photo 4" }
+        { file: "1.jpg", caption: "The moodboard: characters, colours, fonts and textures" },
+        { file: "2.jpg", caption: "The first sketches of both buddies" },
+        { file: "3.jpg", caption: "Fonts and interface style" },
+        { file: "4.jpg", caption: "Page layout plans for the five pages" }
       ]
     }
   ]
