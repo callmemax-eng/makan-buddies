@@ -175,12 +175,12 @@ window.MB_PROJECTS = {
       summary: "Video editor and talent for Mr.Vet’s social videos.",
       description: "Aleeya worked on Mr.Vet’s social videos as both video editor and talent, editing the clips and appearing on camera.",
       media: [
-        { file: "1.mp4", poster: "1-poster.jpg", sound: true, caption: "A visit to a new pet shop in Johor Bahru" },
-        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "Why cats love sitting on laptops" },
-        { file: "3.mp4", poster: "3-poster.jpg", sound: true, caption: "Signs your cat may have heart problems" },
-        { file: "4.mp4", poster: "4-poster.jpg", sound: true, caption: "Can cats eat wet food every day?" },
-        { file: "5.mp4", poster: "5-poster.jpg", sound: true, caption: "Why cats suddenly bite" },
-        { file: "6.mp4", poster: "6-poster.jpg", sound: true, caption: "Why bladder stones are dangerous for cats" }
+        { file: "1.mp4", poster: "1-poster.jpg?v=2", sound: true, caption: "A visit to a new pet shop in Johor Bahru" },
+        { file: "2.mp4", poster: "2-poster.jpg?v=2", sound: true, caption: "Why cats love sitting on laptops" },
+        { file: "3.mp4", poster: "3-poster.jpg?v=2", sound: true, caption: "Signs your cat may have heart problems" },
+        { file: "4.mp4", poster: "4-poster.jpg?v=2", sound: true, caption: "Can cats eat wet food every day?" },
+        { file: "5.mp4", poster: "5-poster.jpg?v=2", sound: true, caption: "Why cats suddenly bite" },
+        { file: "6.mp4", poster: "6-poster.jpg?v=2", sound: true, caption: "Why bladder stones are dangerous for cats" }
       ]
     },
     {
@@ -189,9 +189,9 @@ window.MB_PROJECTS = {
       summary: "Video editor and talent for Farmina Pet Foods’ social videos.",
       description: "Aleeya worked on Farmina Pet Foods’ social videos as both video editor and talent, editing the clips and appearing on camera.",
       media: [
-        { file: "1.mp4", poster: "1-poster.jpg", sound: true, caption: "Pet Minions: choosing the right food for your pet" },
-        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "Seria Pet Mart: the Farmina Genius Club" },
-        { file: "3.mp4", poster: "3-poster.jpg", sound: true, caption: "Urban Tails: joining the Farmina Genius Club" }
+        { file: "1.mp4", poster: "1-poster.jpg?v=2", sound: true, caption: "Pet Minions: choosing the right food for your pet" },
+        { file: "2.mp4", poster: "2-poster.jpg?v=2", sound: true, caption: "Seria Pet Mart: the Farmina Genius Club" },
+        { file: "3.mp4", poster: "3-poster.jpg?v=2", sound: true, caption: "Urban Tails: joining the Farmina Genius Club" }
       ]
     },
     {
