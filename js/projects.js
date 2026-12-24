@@ -50,6 +50,32 @@ window.MB_PROJECTS = {
       ]
     },
     {
+      slug: "joey-sofa-cover",
+      title: "Joey Sofa Cover campaign",
+      summary: "A launch campaign for Joey’s sofa covers: ads, short films, posts and a photo shoot.",
+      description: "A launch campaign for Joey’s sofa covers, from planning the shoot to the finished ads, short films, social posts and campaign photos.",
+      media: [
+        { file: "1.jpg", caption: "A post from the campaign", wide: true },
+        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "The final video" },
+        { file: "3.mp4", poster: "3-poster.jpg", sound: true, caption: "Why Joey Sofa Cover?" },
+        { file: "4.mp4", poster: "4-poster.jpg", sound: true, caption: "Thai ads but made in Malaysia, part 1" },
+        { file: "5.mp4", poster: "5-poster.jpg", sound: true, caption: "Thai ads but made in Malaysia, part 2" },
+        { file: "6.mp4", poster: "6-poster.jpg", sound: true, caption: "The Kardashians-style doc, finale" },
+        { file: "7.jpg", caption: "From the photo shoot" },
+        { file: "8.jpg", caption: "From the photo shoot" },
+        { file: "9.jpg", caption: "Carousel post, slide 1" },
+        { file: "10.jpg", caption: "Slide 2" },
+        { file: "11.jpg", caption: "Slide 3" },
+        { file: "12.jpg", caption: "Slide 4" },
+        { file: "13.jpg", caption: "Slide 5" },
+        { file: "14.mp4", caption: "Behind the scenes" },
+        { file: "15.mp4", caption: "Behind the scenes" },
+        { file: "16.mp4", caption: "Behind the scenes" },
+        { file: "17.mp4", caption: "Behind the scenes" },
+        { file: "18.mp4", caption: "Behind the scenes" }
+      ]
+    },
+    {
       slug: "bec-leader-retreat",
       title: "BEC leader retreat",
       summary: "A series of short interview videos filmed at a church leaders’ retreat.",

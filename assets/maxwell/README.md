@@ -7,6 +7,7 @@ Each "What I served" card opens a project page. Put that project's files in its 
 
 - shoebot/
 - sheep-campaign/
+- joey-sofa-cover/
 - bec-leader-retreat/
 - vlog-workshop/
 
