@@ -76,6 +76,26 @@ window.MB_PROJECTS = {
       ]
     },
     {
+      slug: "mattress-makers-jb",
+      title: "Mattress Makers JB grand opening",
+      summary: "Videos and posts for the grand opening of Mattress Makers in Johor Bahru.",
+      description: "Content for the grand opening of the Mattress Makers store in Johor Bahru: a teaser, videos from the day and a “moments you missed” carousel.",
+      media: [
+        { file: "1.mp4", poster: "1-poster.jpg", sound: true, caption: "Teaser" },
+        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "The BASS grand opening" },
+        { file: "3.mp4", poster: "3-poster.jpg", sound: true, caption: "Surprising BASS with a mattress" },
+        { file: "4.mp4", poster: "4-poster.jpg", sound: true, caption: "Customise your mattress" },
+        { file: "5.jpg", caption: "Carousel post, slide 1: Moments you missed" },
+        { file: "6.jpg", caption: "Slide 2" },
+        { file: "7.jpg", caption: "Slide 3" },
+        { file: "8.jpg", caption: "Slide 4" },
+        { file: "9.jpg", caption: "Slide 5" },
+        { file: "10.jpg", caption: "Slide 6" },
+        { file: "11.jpg", caption: "Slide 7" },
+        { file: "12.jpg", caption: "Slide 8" }
+      ]
+    },
+    {
       slug: "bec-leader-retreat",
       title: "BEC leader retreat",
       summary: "A series of short interview videos filmed at a church leaders’ retreat.",
