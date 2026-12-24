@@ -56,11 +56,11 @@ window.MB_PROJECTS = {
       description: "A launch campaign for Joey’s sofa covers, from planning the shoot to the finished ads, short films, social posts and campaign photos.",
       media: [
         { file: "1.jpg", caption: "A post from the campaign", wide: true },
-        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "The final video" },
+        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "teaser video" },
         { file: "3.mp4", poster: "3-poster.jpg", sound: true, caption: "Why Joey Sofa Cover?" },
         { file: "4.mp4", poster: "4-poster.jpg", sound: true, caption: "Thai ads but made in Malaysia, part 1" },
         { file: "5.mp4", poster: "5-poster.jpg", sound: true, caption: "Thai ads but made in Malaysia, part 2" },
-        { file: "6.mp4", poster: "6-poster.jpg", sound: true, caption: "The Kardashians-style doc, finale" },
+        { file: "6.mp4", poster: "6-poster.jpg", sound: true, caption: "The Kardashians" },
         { file: "7.jpg", caption: "From the photo shoot" },
         { file: "8.jpg", caption: "From the photo shoot" },
         { file: "9.jpg", caption: "Carousel post, slide 1" },
