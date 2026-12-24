@@ -60,10 +60,10 @@ window.MB_PROJECTS = {
       summary: "Hosted and spoke at a college vlogging workshop.",
       description: "Hosting and speaking at a vlogging workshop for students at the college.",
       media: [
-        { file: "1.jpg", caption: "Caption for photo 1" },
-        { file: "2.mp4", caption: "Caption for video 2" },
-        { file: "3.jpg", caption: "Caption for photo 3" },
-        { file: "4.jpg", caption: "Caption for photo 4" }
+        { file: "1.jpg", caption: "Everyone who joined the workshop", wide: true },
+        { file: "2.jpg", caption: "Speaking with the students" },
+        { file: "3.jpg", caption: "Presenting self-positioning" },
+        { file: "4.jpg", caption: "With the workshop team" }
       ]
     }
   ],
