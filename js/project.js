@@ -36,7 +36,7 @@
   project.media.forEach((m, i) => {
     const isVideo = /\.(mp4|webm|mov)$/i.test(m.file);
     const fig = document.createElement("figure");
-    fig.className = "project-item is-empty";
+    fig.className = "project-item is-empty" + (m.wide ? " project-item--wide" : "");
     fig.style.setProperty("--shape", shapes[i % shapes.length]);
 
     const media = document.createElement(isVideo ? "video" : "img");

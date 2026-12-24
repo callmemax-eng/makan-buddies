@@ -7,6 +7,7 @@
    - media: one line per photo or video, in the order you want them.
        file    = the file name inside assets/<person>/<project>/
        caption = the white text shown over the bottom of the picture.
+       wide: true (optional) = stretch it across the full width, on top.
      Upload the files into that folder with exactly these names.
      Photos: .jpg or .png. Videos: .mp4 (under about 25 MB each).
    - cover.jpg in the same folder becomes the picture on the card.
@@ -20,13 +21,13 @@ window.MB_PROJECTS = {
       summary: "A marketing campaign teasing Joey Mattress’s new flagship store.",
       description: "A marketing campaign teasing Joey Mattress’s new flagship store, taken from the first idea through filming, editing and the final designs.",
       media: [
+        { file: "7.jpg", caption: "The crew, actors and everyone behind the video", wide: true },
         { file: "1.jpg", caption: "Filming the outdoor scene early in the morning" },
         { file: "2.jpg", caption: "Setting the scene" },
         { file: "3.mp4", caption: "Behind the scenes with the actor and the sheep" },
         { file: "4.jpg", caption: "Our filming checklist" },
         { file: "5.mp4", caption: "Behind the scenes of the indoor scene" },
-        { file: "6.jpg", caption: "Mum and dad with our child actor" },
-        { file: "7.jpg", caption: "The crew, actors and everyone behind the video" }
+        { file: "6.jpg", caption: "Mum and dad with our child actor" }
       ]
     },
     {
