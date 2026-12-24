@@ -43,8 +43,11 @@
     media.src = base + m.file;
     if (isVideo) {
       // Short clips loop silently like moving photos; with reduced motion they wait for a press
-      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      media.muted = true; media.loop = true; media.playsInline = true; media.preload = "metadata";
+      // sound: true = a full video with sound, play button and poster picture
+      const still = m.sound || matchMedia("(prefers-reduced-motion: reduce)").matches;
+      media.playsInline = true; media.preload = "metadata";
+      if (m.poster) media.poster = base + m.poster;
+      if (!m.sound) { media.muted = true; media.loop = true; }
       if (still) { media.controls = true; fig.classList.add("has-controls"); } else { media.autoplay = true; }
       media.setAttribute("aria-label", m.caption || "Video");
       media.addEventListener("loadedmetadata", () => fig.classList.remove("is-empty"));

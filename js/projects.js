@@ -8,6 +8,8 @@
        file    = the file name inside assets/<person>/<project>/
        caption = the white text shown over the bottom of the picture.
        wide: true (optional) = stretch it across the full width, on top.
+       sound: true (optional, videos) = keep the sound and show a play button.
+       poster: "1-poster.jpg" (optional, videos) = the picture shown before it plays.
      Upload the files into that folder with exactly these names.
      Photos: .jpg or .png. Videos: .mp4 (under about 25 MB each).
    - cover.jpg in the same folder becomes the picture on the card.
@@ -15,6 +17,23 @@
    ===================================================================== */
 window.MB_PROJECTS = {
   maxwell: [
+    {
+      slug: "shoebot",
+      title: "ShoeBot",
+      summary: "My first freelance job: videos and posts for a shoe-cleaning locker brand.",
+      description: "My first freelance project, for a client who reached out to me. I made ShoeBot’s videos, from who they are to how their shoe-cleaning lockers work, plus a social media carousel.",
+      media: [
+        { file: "1.mp4", poster: "1-poster.jpg", sound: true, caption: "Who is ShoeBot" },
+        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "How to use ShoeBot" },
+        { file: "3.mp4", poster: "3-poster.jpg", sound: true, caption: "A day with ShoeBot" },
+        { file: "4.mp4", poster: "4-poster.jpg", sound: true, caption: "Behind the workshop" },
+        { file: "5.jpg", caption: "Carousel post, slide 1: We’re sorry for the delay" },
+        { file: "6.jpg", caption: "Slide 2: 500+ shoe cleaning orders during the marathon" },
+        { file: "7.jpg", caption: "Slide 3: Our mission" },
+        { file: "8.jpg", caption: "Slide 4: Thank you for trusting ShoeBot" },
+        { file: "9.jpg", caption: "Slide 5: Here’s to more fresh kicks together" }
+      ]
+    },
     {
       slug: "sheep-campaign",
       title: "Sheep Campaign",
