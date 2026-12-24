@@ -12,6 +12,7 @@ Each "What I served" card opens a project page. Put that project's files in its 
 - vlog-workshop/
 - mattress-makers-jb/
 - mattress-makers/
+- joey-mattress/
 
 In each folder:
 - cover.jpg: the picture on the card (landscape works best).

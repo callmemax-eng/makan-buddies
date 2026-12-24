@@ -115,6 +115,23 @@ window.MB_PROJECTS = {
       ]
     },
     {
+      slug: "joey-mattress",
+      title: "Joey Mattress",
+      summary: "Social videos for Joey Mattress: interviews, challenges, explainers and skits.",
+      description: "Short social videos for Joey Mattress, from expert interviews and buying tips to a delivery challenge, a look inside the factory and playful skits.",
+      media: [
+        { file: "1.mp4", poster: "1-poster.jpg", sound: true, caption: "The delivery challenge" },
+        { file: "2.mp4", poster: "2-poster.jpg", sound: true, caption: "5 questions before buying a mattress" },
+        { file: "3.mp4", poster: "3-poster.jpg", sound: true, caption: "Bay interview" },
+        { file: "4.mp4", poster: "4-poster.jpg", sound: true, caption: "Chiropractor interview" },
+        { file: "5.mp4", poster: "5-poster.jpg", sound: true, caption: "Joey sofa (self-designed log)" },
+        { file: "6.mp4", poster: "6-poster.jpg", sound: true, caption: "Netflix documentary" },
+        { file: "7.mp4", poster: "7-poster.jpg", sound: true, caption: "Continue my word" },
+        { file: "8.mp4", poster: "8-poster.jpg", sound: true, caption: "In every sit-uation" },
+        { file: "9.mp4", poster: "9-poster.jpg", sound: true, caption: "Why we compress our mattresses" }
+      ]
+    },
+    {
       slug: "bec-leader-retreat",
       title: "BEC leader retreat",
       summary: "A series of short interview videos filmed at a church leaders’ retreat.",
