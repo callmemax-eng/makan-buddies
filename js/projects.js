@@ -20,12 +20,13 @@ window.MB_PROJECTS = {
       summary: "A marketing campaign teasing Joey Mattress’s new flagship store.",
       description: "A marketing campaign teasing Joey Mattress’s new flagship store, taken from the first idea through filming, editing and the final designs.",
       media: [
-        { file: "1.jpg", caption: "Caption for photo 1" },
-        { file: "2.jpg", caption: "Caption for photo 2" },
-        { file: "3.mp4", caption: "Caption for video 3" },
-        { file: "4.jpg", caption: "Caption for photo 4" },
-        { file: "5.jpg", caption: "Caption for photo 5" },
-        { file: "6.jpg", caption: "Caption for photo 6" }
+        { file: "1.jpg", caption: "Filming the outdoor scene early in the morning" },
+        { file: "2.jpg", caption: "Setting the scene" },
+        { file: "3.mp4", caption: "Behind the scenes with the actor and the sheep" },
+        { file: "4.jpg", caption: "Our filming checklist" },
+        { file: "5.mp4", caption: "Behind the scenes of the indoor scene" },
+        { file: "6.jpg", caption: "Mum and dad with our child actor" },
+        { file: "7.jpg", caption: "The crew, actors and everyone behind the video" }
       ]
     },
     {

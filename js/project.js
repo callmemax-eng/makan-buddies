@@ -42,7 +42,11 @@
     const media = document.createElement(isVideo ? "video" : "img");
     media.src = base + m.file;
     if (isVideo) {
-      media.controls = true; media.preload = "metadata"; media.playsInline = true;
+      // Short clips loop silently like moving photos; with reduced motion they wait for a press
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      media.muted = true; media.loop = true; media.playsInline = true; media.preload = "metadata";
+      if (still) { media.controls = true; fig.classList.add("has-controls"); } else { media.autoplay = true; }
+      media.setAttribute("aria-label", m.caption || "Video");
       media.addEventListener("loadedmetadata", () => fig.classList.remove("is-empty"));
     } else {
       media.alt = m.caption || "";
