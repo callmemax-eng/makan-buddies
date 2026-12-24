@@ -36,7 +36,7 @@
     ],
     "menu.html": [
       { who: "teh", text: "Use the two tabs at the top to switch between Maxwell’s stall and Aleeya’s stall." },
-      { who: "nasi", text: "Each stall has a CV and a “Work I’m proud of” gallery further down. Jom, have a look." },
+      { who: "nasi", text: "Each stall has a CV, and What I served further down opens the photos and videos. Jom, have a look." },
     ],
     "game.html": [
       { who: "nasi", text: "Move the plate with the arrow keys, your mouse or your finger. Catch the food, dodge the chilli padi!" },

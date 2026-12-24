@@ -212,21 +212,6 @@
 .hero-buddies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
 .hero-buddies .buddy:nth-child(2) { margin-top: var(--space-xl); }
 
-/* ---------- Video slot (explainer) ---------- */
-.video-slot {
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-card);
-  overflow: clip;
-  background: var(--ink);
-  color: var(--cream);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: var(--space-lg);
-}
-.video-slot video, .video-slot iframe { width: 100%; height: 100%; border: 0; display: block; }
-.video-slot b { font-family: var(--font-display); font-size: var(--text-title); display: block; }
-
 /* ---------- Highlight stickers ---------- */
 .highlight { padding: var(--space-lg); height: 100%; }
 .highlight h3 { margin-bottom: var(--space-xs); }
@@ -325,18 +310,6 @@ html[data-bg="teh"] body { background: repeating-linear-gradient(180deg, var(--t
 .profile-intro .role { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); margin-bottom: var(--space-md); }
 
 /* ---------- Makan Rush! (game) ---------- */
-.badge-soon {
-  display: inline-block;
-  padding: var(--space-2xs) var(--space-md);
-  border-radius: var(--radius-pill);
-  background: var(--sambal-deep);
-  color: var(--die);
-  font-family: var(--font-display);
-  font-weight: 600;
-  border: var(--die-cut-thin);
-  box-shadow: var(--shadow-card);
-  margin-bottom: var(--space-md);
-}
 .game-stage {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -382,8 +355,6 @@ html[data-bg="teh"] body { background: repeating-linear-gradient(180deg, var(--t
 }
 .text-link:hover { color: var(--leaf-deep); }
 .hero-buddies a { color: var(--ink); text-decoration: none; display: block; }
-.game-col { position: relative; }
-.game-col .badge-soon { position: absolute; top: -18px; right: 24px; z-index: var(--z-raised); transform: rotate(4deg); }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 40rem) {
@@ -653,27 +624,9 @@ html[data-dish] body::before { opacity: 0.18; }
     linear-gradient(var(--ink) 0 0) left top / 100% calc(100% - 24px) no-repeat,
     radial-gradient(circle 24px at 50% 0, var(--ink) 98%, transparent) left bottom / 48px 24px repeat-x;
 }
-/* Gallery of work */
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--space-lg); }
-.gallery-item { margin: 0; }
-.gallery-item img, .gallery-item video, .slot-empty {
-  display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
-  border: var(--die-cut); border-radius: var(--radius-inner); box-shadow: var(--shadow-card); background: var(--ink);
-}
-.gallery-item--video video, .gallery-item--video .slot-empty { aspect-ratio: 16 / 9; }
-.gallery-item .slot-empty { display: none; }
-.gallery-item.is-empty img, .gallery-item.is-empty video { display: none; }
-.gallery-item.is-empty .slot-empty {
-  display: grid; place-content: center; gap: var(--space-xs); text-align: center;
-  background: var(--teh-tint); border-style: dashed; border-color: var(--teh); box-shadow: none;
-  color: var(--ink-soft); font-size: var(--text-xs); padding: var(--space-md);
-}
+/* Empty slot on a project page, shown until its file loads */
 .slot-empty b { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink); }
 .slot-empty span { overflow-wrap: anywhere; }
-.gallery-item figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); }
-.gallery-item:nth-child(odd) img, .gallery-item:nth-child(odd) video { transform: rotate(-1deg); }
-.gallery-item:nth-child(even) img, .gallery-item:nth-child(even) video { transform: rotate(1deg); }
-#maxwell .gallery, #aleeya .gallery { margin-top: var(--space-md); }
 
 /* Our Menu: an old wooden photo frame, cartoon style, hung at the top of the profile card */
 .profile-intro { position: relative; }
@@ -690,7 +643,6 @@ html[data-dish] body::before { opacity: 0.18; }
 .frame-nail { position: absolute; top: calc(var(--space-sm) * -1); left: 50%; width: 14px; height: 14px; transform: translateX(-50%); border-radius: 50%; background: var(--yolk); border: 3px solid var(--ink); }
 .profile-intro .actions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
 #maxwell-served, #aleeya-served { scroll-margin-top: 6rem; }
-.gallery-item img { object-position: 50% 30%; }
 
 /* A page head set inside the old wooden frame (About Us) */
 .wood-frame {
