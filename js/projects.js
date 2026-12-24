@@ -61,6 +61,7 @@ window.MB_PROJECTS = {
         { file: "4.mp4", poster: "4-poster.jpg", sound: true, caption: "Thai ads but made in Malaysia, part 1" },
         { file: "5.mp4", poster: "5-poster.jpg", sound: true, caption: "Thai ads but made in Malaysia, part 2" },
         { file: "6.mp4", poster: "6-poster.jpg", sound: true, caption: "The Kardashians" },
+        { file: "19.mp4", poster: "19-poster.jpg", sound: true, caption: "JSC documentary: behind Joey" },
         { file: "7.jpg", caption: "From the photo shoot" },
         { file: "8.jpg", caption: "From the photo shoot" },
         { file: "9.jpg", caption: "Carousel post, slide 1" },
